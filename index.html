@@ -334,13 +334,19 @@ body.g-online #g-new,body.g-online #g-watch2,body.g-online:not(.g-hosting) #g-sp
 .g-pic{width:120px;height:150px;border-radius:14px;overflow:hidden;background:#24382e}.g-pic video,.g-pic .av{width:100%;height:100%;object-fit:contain;display:block}
 #g-park{position:fixed;left:0;bottom:0;width:1px;height:1px;overflow:hidden;opacity:.01;pointer-events:none}#g-park video{width:1px;height:1px}
 #g-unmute{position:fixed;z-index:90;left:50%;top:45%;translate:-50% -50%;font:800 16px "Segoe UI",-apple-system,sans-serif;padding:14px 20px;border-radius:30px;background:#ffd54a;border:3px solid #fff;color:#1d241f;box-shadow:0 6px 18px #000a}
+.g-link{font:600 16px "Segoe UI",-apple-system,sans-serif;width:100%;min-width:0;padding:6px 8px;border-radius:10px;border:2px solid #1f4d37;background:#fffaec;color:#1d241f;-webkit-user-select:text;user-select:text}
+.g-code{font:900 28px Georgia,serif;letter-spacing:3px;margin:4px 0;-webkit-user-select:text;user-select:text}
+.g-sms{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:20px;border:2px solid #1f4d37;background:#fffaec;color:#1d241f;font:700 14px "Segoe UI",-apple-system,sans-serif;text-decoration:none}
+.g-small{font-size:12px!important;opacity:.75}
+#g-modal{z-index:75}
+#g-onerr .g-netbtn{display:inline-block;margin:6px 4px 0;min-height:38px}
 
 </style></head><body>
 <div id="g-app">
  <div id="g-bar">
   <button type="button" id="g-new">New game</button><button type="button" id="g-watch2">Watch a simulated game</button>
   <select id="g-speed" aria-label="Computer speed"><option value="slow">Slow</option><option value="normal" selected>Normal</option><option value="fast">Fast</option><option value="turbo">Turbo</option></select>
-  <button type="button" id="g-logbtn">Move log</button><button type="button" id="g-how">How to play</button><button type="button" id="g-react">React</button><button type="button" id="g-cam">Camera on</button><button type="button" id="g-mic" class="g-on-only">Mic on</button><button type="button" id="g-lobbybtn" class="g-host-only">Back to room</button><button type="button" id="g-leave" class="g-on-only">Leave</button>
+  <button type="button" id="g-logbtn">Move log</button><button type="button" id="g-how">How to play</button><button type="button" id="g-react">React</button><button type="button" id="g-cam">Camera on</button><button type="button" id="g-mic" class="g-on-only">Mic on</button><button type="button" id="g-notifybtn" class="g-host-only">Notify family</button><button type="button" id="g-lobbybtn" class="g-host-only">Back to room</button><button type="button" id="g-leave" class="g-on-only">Leave</button>
   <div class="sndbar"><button id="btnMusic" type="button"></button><button id="btnFx" type="button"></button></div>
  </div>
  <div id="g-net" role="status" hidden></div>
@@ -644,6 +650,16 @@ var PDNet=(function(){
 var PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js';
 var SRI='sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu';
 var enc=new TextEncoder(),MIN=12;
+/* ===== RELAY (TURN). This is the one place to set it. =====
+   Used only when two devices cannot reach each other directly (some cellular and locked-down networks).
+   Metered free trial: 500 MB, then it simply stops relaying. These values are public to anyone who views the page.
+   To remove the relay, make TURN an empty list and rebuild. */
+var TURN=[{urls:['turn:global.relay.metered.ca:80','turn:global.relay.metered.ca:80?transport=tcp','turn:global.relay.metered.ca:443','turns:global.relay.metered.ca:443?transport=tcp'],
+ username:'21bfb1dc02bd14ecb210eba9',credential:'INAaI4H6WmNmZw1L'}];
+var STUN=[{urls:['stun:stun.relay.metered.ca:80','stun:stun.l.google.com:19302']}];
+/* PeerJS's own default list is replaced: its two relay host names no longer resolve.
+   The browser prefers a direct path; the relay is never forced. */
+function ice(){return STUN.concat(TURN);}
 function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return (x+256).toString(16).slice(1);}).join('');}
 function unhex(h){var a=new Uint8Array(h.length/2);for(var i=0;i<a.length;i++)a[i]=parseInt(h.substr(i*2,2),16);return a;}
 function rand(n){return hex(crypto.getRandomValues(new Uint8Array(n)));}
@@ -668,7 +684,7 @@ function load(){
  if(!loading)loading=new Promise(function(res,rej){var s=document.createElement('script');s.src=PEERJS;s.integrity=SRI;s.crossOrigin='anonymous';s.onload=res;s.onerror=function(){loading=null;s.remove();rej(new Error('load'));};document.head.appendChild(s);});
  return loading;
 }
-return {derive:derive,mac:mac,rand:rand,same:same,fp:fp,weak:weak,load:load,MIN:MIN};
+return {TURN:TURN,ice:ice,derive:derive,mac:mac,rand:rand,same:same,fp:fp,weak:weak,load:load,MIN:MIN};
 })();
 </script>
 <script>(function(){
@@ -1464,25 +1480,31 @@ function wake(){if(O&&navigator.wakeLock&&!document.hidden)navigator.wakeLock.re
 function send(conn,msg){if(conn&&conn.open){try{conn.send(msg);}catch(e){}}}
 function member(face){return O.members.filter(function(m){return m.face===face;})[0];}
 function seatOf(face){return O.order.indexOf(face);}
+/* second argument: a button label (with fn) or a list of [label, fn] */
 function netmsg(text,label,fn){
- var box=$('#g-net');box.hidden=!text;box.textContent='';if(!text){box.dataset.key='';return;}
- box.appendChild(el('span',null,'')).textContent=text;if(label)box.appendChild(btn('',label,fn));
- var f=$('#g-onerr');if(f)f.textContent=text;
+ var list=Array.isArray(label)?label:label?[[label,fn]]:[];
+ [$('#g-net'),$('#g-onerr')].forEach(function(box){
+  if(!box||(!text&&box.id==='g-onerr'))return;box.textContent='';if(box.id==='g-net')box.hidden=!text;if(!text)return;
+  box.appendChild(el('span',null,'')).textContent=text;list.forEach(function(x){box.appendChild(btn('g-netbtn',x[0],x[1]));});
+ });
 }
 function formError(t){var f=$('#g-onerr');if(f)f.textContent=t;else netmsg(t);}
-function leave(){forget();if(O&&O.peer)try{O.peer.destroy();}catch(e){}stopLocal();location.reload();}
+function leave(){
+ var host=O&&O.role==='host';if(host)O.members.forEach(function(m){send(m.conn,{t:'closed'});});
+ forget();clearHash();setTimeout(function(){if(O&&O.peer)try{O.peer.destroy();}catch(e){}stopLocal();location.reload();},host?400:0);
+}
 
 /* ----- host ----- */
 function openPeer(id,onUp,onErr){
- var p=new Peer(id,{debug:0});O.peer=p;
- p.on('open',function(){if(O.peer!==p)return;O.up=true;onUp();});
- p.on('disconnected',function(){O.up=false;setTimeout(function(){if(O.peer===p&&!p.destroyed&&p.disconnected)try{p.reconnect();}catch(e){}},2000);});
- p.on('error',function(e){if(O.peer===p)onErr(e.type,p);});
+ var p=new Peer(id,{debug:0,config:{iceServers:N.ice(),sdpSemantics:'unified-plan'}});O.peer=p;
+ p.on('open',function(){if(!O||O.peer!==p)return;O.up=true;onUp();});
+ p.on('disconnected',function(){if(!O||O.peer!==p)return;O.up=false;setTimeout(function(){if(O&&O.peer===p&&!p.destroyed&&p.disconnected)try{p.reconnect();}catch(e){}},2000);});
+ p.on('error',function(e){if(O&&O.peer===p)onErr(e.type,p);});
  p.on('call',onCall);
  return p;
 }
 function hostStart(keys,face,saved,resuming){
- session('host',keys,face);O.myId=keys.id;
+ session('host',keys,face);savePrefs({face:face});clearHash();O.myId=keys.id;
  O.members=[{face:face,pid:keys.id,on:true,token:'',a:false,v:false,conn:null}];
  var restored=null;
  if(saved){O.fill=saved.fill|0;O.tw=!!saved.tw;saved.members.forEach(function(m){if(m.face!==face)O.members.push({face:m.face,pid:'',on:false,token:m.token,a:false,v:false,conn:null});});
@@ -1540,7 +1562,7 @@ function onGuest(conn){
      if(at)face=[0,1,2,3].filter(function(f){return !member(f);})[0];
      m={face:face,pid:'',on:false,token:'',a:false,v:false,conn:null};O.members.push(m);}
    }
-   if(m.conn&&m.conn!==conn){var old=m.conn;m.conn=null;try{old.close();}catch(e){}}
+   if(m.conn&&m.conn!==conn){var old=m.conn;m.conn=null;send(old,{t:'no',why:'moved'});setTimeout(function(){try{old.close();}catch(e){}},500);}
    m.token=m.token||N.rand(16);m.conn=conn;m.pid=conn.peer;m.on=true;m.a=m.v=false;m.seen=Date.now();member_=m;settled();
    if(O.ai[m.face])delete O.ai[m.face];
    return N.mac(O.keys.auth,['host',msg.n,nonce,conn.peer,O.myId,cfp,hfp].join('|')).then(function(proof){
@@ -1639,9 +1661,20 @@ function run(g,how){
 function hostAgain(){stopGame();G=null;O.game=false;O.ask=null;O.ai={};O.members=O.members.filter(function(m){return m.on;});O.order=[];netmsg('');O.members.forEach(function(m){send(m.conn,{t:'over'});});pushLobby();saveHost();showLobby();}
 
 /* ----- guest ----- */
-var RELAY='Could not connect directly to the host. Some cellular, work or hotel networks block this and need a relay server, which this game does not have. Try the same Wi-Fi, or switch between Wi-Fi and cellular. Still trying...';
-function joinStart(keys,face,token){
- session('guest',keys,face);O.token=token||'';O.timers.push(setInterval(retry,4000));
+/* why is there no connection? the host's answer tells a silent host apart from a blocked network */
+function whyStuck(){
+ var pc=O.hostConn&&O.hostConn.peerConnection;
+ if(!pc||!pc.remoteDescription)return 'The room exists, but the host\u2019s page is not answering. It is probably asleep, in the background or reloading. Ask the host to open the game and keep the screen on.';
+ if(/^(connected|completed)$/.test(pc.iceConnectionState))return 'Connected to the host\u2019s device, but the game there has not replied. Ask the host to reload the page.';
+ return 'The host answered, but the two devices could not make a direct connection. Some cellular, work, hotel or guest Wi-Fi networks block this'+(N.TURN.length?', and the relay did not get through either (its free allowance may be used up).':', and this game has no relay server.')+' Try putting both on the same Wi-Fi, or switch between Wi-Fi and cellular.';
+}
+function stuck(text){netmsg(text+' Still trying...',[['Try again',tryAgain],['Leave',leave]]);}
+function tryAgain(){
+ if(!O||O.role!=='guest')return;netmsg('Trying again...',[['Leave',leave]]);dropHost();
+ if(O.peer.destroyed){O.up=false;guestPeer();}else if(O.peer.disconnected){try{O.peer.reconnect();}catch(e){}}else if(O.up)connectHost();
+}
+function joinStart(keys,face,token,inv){
+ session('guest',keys,face);O.token=token||'';O.inv=inv||null;O.timers.push(setInterval(retry,4000));
  $('#g-start').hidden=true;formError('Looking for the room...');
  guestPeer();
 }
@@ -1649,19 +1682,20 @@ function guestPeer(){
  openPeer(O.myId,connectHost,function(type){
   if(type==='peer-unavailable'){
    dropHost();
-   if(!O.everIn){formError('No room found. Check the room name and passcode, and that the host has the room open.');wrongTry();stopGuest();}
-   else netmsg('The host is away. Trying again...','Leave',leave);
-  }else if(type==='webrtc'){netmsg(RELAY,'Leave',leave);}
-  else if(!O.up){netmsg('Cannot reach the matchmaking server ('+type+'). Trying again...','Leave',leave);}
+   if(!O.everIn){var from=O.inv,k=O.keys,f=O.face,tk=O.token;wrongTry();stopGuest();
+    showClosed('The room is not open',from?'Nobody has this room open right now. It may have been closed, or the host\u2019s page was closed or reloading. Ask the host to open it (and send a new invite if it is a new room), then try again.':'No room found. Check the room name and passcode or code, and that the host has the room open.',from,from?null:function(){showFamily();joinStart(k,f,tk);});}
+   else stuck('The host\u2019s page is closed, asleep or reloading.');
+  }else if(type==='webrtc'){stuck(whyStuck());}
+  else if(!O.up){stuck('Cannot reach the matchmaking server that introduces the devices ('+type+'). Check this device\u2019s internet connection.');}
  });
 }
-function stopGuest(){O.timers.forEach(clearInterval);if(O.peer)O.peer.destroy();O=null;net=null;document.body.classList.remove('g-online','g-hosting');var b=$('#g-onbox');if(b)[].forEach.call(b.querySelectorAll('button'),function(x){x.disabled=false;});}
+function stopGuest(){stopLocal();O.timers.forEach(clearInterval);if(O.peer)O.peer.destroy();O=null;net=null;document.body.classList.remove('g-online','g-hosting');var b=$('#g-onbox');if(b)[].forEach.call(b.querySelectorAll('button'),function(x){x.disabled=false;});}
 function dropHost(){var c=O&&O.hostConn;if(!c)return;O.hostConn=null;O.admitted=false;try{c.close();}catch(e){}}
 function retry(){
  if(!O||O.role!=='guest'||document.hidden)return;
  if(O.peer.destroyed){O.up=false;guestPeer();return;}
  if(O.peer.disconnected){try{O.peer.reconnect();}catch(e){}return;}
- if(O.hostConn&&!O.admitted&&Date.now()-O.since>20000){netmsg(RELAY,'Leave',leave);dropHost();}
+ if(O.hostConn&&!O.admitted&&Date.now()-O.since>25000){var why=whyStuck();dropHost();stuck(why);}
  if(!O.hostConn&&O.up&&!O.refused)connectHost();
 }
 function connectHost(){
@@ -1678,24 +1712,31 @@ function connectHost(){
   }
   if(msg.t==='no'){
    var why={bad:'The host did not accept that passcode.',full:'The room is full.',locked:'Too many wrong tries. The room is locked for two minutes.',started:'The game has already started without this seat. Ask the host to start a new one.'}[msg.why]||'The host refused.';
-   O.refused=true;formError(why);if(msg.why==='bad')wrongTry();if(!O.everIn){stopGuest();}else netmsg(why,'Leave',leave);return;
+   if(msg.why==='moved')why='You joined from another tab or device, so this one has stopped.';
+   O.refused=true;formError(why);if(msg.why==='bad')wrongTry();if(!O.everIn){var from=O.inv,k=O.keys,f=O.face,tk=O.token;stopGuest();showClosed('Could not join',why,from,from?null:function(){showFamily();joinStart(k,f,tk);});}else netmsg(why,'Leave',leave);return;
   }
   if(msg.t==='welcome'&&nonce){
    return N.mac(O.keys.auth,['host',nonce,hn,O.myId,O.keys.id,cfp,hfp].join('|')).then(function(want){
     if(!N.same(want,msg.p)){O.refused=true;formError('That host could not prove it knows the passcode, so nothing was shared with it.');stopGuest();return;}
     O.admitted=true;O.everIn=true;O.seen=Date.now();O.face=int(msg.face,0,3)?msg.face:0;O.token=HEX.test(msg.token)?msg.token:'';
-    store(STORE_JOIN,{room:O.keys,face:O.face,token:O.token});live('guest');netmsg('');formError('');
+    store(STORE_JOIN,{room:O.keys,face:O.face,token:O.token});live('guest');netmsg('');formError('');clearHash();remember(O.keys);savePrefs({face:O.face});
     if(O.local)report();
    });
   }
  }).catch(function(e){console.error(e);});});
- conn.on('close',function(){if(O&&O.hostConn===conn){O.hostConn=null;O.admitted=false;if(O.everIn&&!O.refused)netmsg('Lost the host. Reconnecting...','Leave',leave);}});
+ conn.on('close',function(){if(O&&O.hostConn===conn){O.hostConn=null;O.admitted=false;if(O.everIn&&!O.refused)stuck('Lost the connection to the host.');}});
  conn.on('error',function(){});
 }
 function queue(fn){O.backlog++;O.q=O.q.then(fn).catch(function(e){console.error(e);}).then(function(){if(O)O.backlog--;});}
 function cancelAsk(){if(!O.askPid)return;O.askPid=0;var a=moveResolve,b=pending;moveResolve=null;pending=null;closeModal();if(b)b(null);if(a&&a!==b)a(null);}
 function fromHost(msg){
  O.seen=Date.now();
+ if(msg.t==='closed'||(msg.t==='no'&&msg.why==='moved')){
+  var moved=msg.t==='no';O.refused=true;if(!moved)forget();queue(function(){
+   if(!O)return;cancelAsk();stopGame();G=null;netmsg('');stopGuest();
+   showClosed(moved?'Moved to another screen':'The room is closed',moved?'You joined from another tab or device, so this one has stopped.':'The host closed the room. Ask for a new invite when the next game starts.',null);
+  });return;
+ }
  if(msg.t==='lobby'&&Array.isArray(msg.m)){
   O.members=msg.m.slice(0,4).filter(function(m){return int(m[0],0,3)&&(m[1]===''||PID.test(m[1]));}).map(function(m){return {face:m[0],pid:m[1],on:!!m[2],a:!!m[3],v:!!m[4]};});
   O.fill=int(msg.fill,0,3)?msg.fill:0;O.tw=!!msg.tw;O.epoch=HEX.test(msg.epoch)?msg.epoch:'';O.game=!!msg.game;
@@ -1732,10 +1773,10 @@ function answer(msg){
 function beat(){
  if(!O||document.hidden)return;var now=Date.now();
  if(O.role==='host'){O.members.slice().forEach(function(m){if(!m.conn)return;send(m.conn,{t:'ping'});if(now-m.seen>12000)gone(m);});}
- else if(O.admitted){send(O.hostConn,{t:'ping'});if(now-O.seen>12000){dropHost();netmsg('Lost the host. Reconnecting...','Leave',leave);}}
+ else if(O.admitted){send(O.hostConn,{t:'ping'});if(now-O.seen>12000){dropHost();stuck('Lost the connection to the host.');}}
 }
 document.addEventListener('visibilitychange',function(){
- if(!O||document.hidden)return;wake();var now=Date.now();O.seen=now;O.members.forEach(function(m){m.seen=now;});
+ if(!O||document.hidden)return;wake();if(O.role==='host'&&O.peer&&O.peer.disconnected&&!O.peer.destroyed)try{O.peer.reconnect();}catch(e){}var now=Date.now();O.seen=now;O.members.forEach(function(m){m.seen=now;});
  playAll();if(O.local&&O.cam&&!O.local.getVideoTracks().some(function(t){return t.readyState==='live';})){O.cam=false;camSet(true);}
  retry();
 });
@@ -1759,7 +1800,8 @@ function sendReact(to,k,i){
 }
 
 /* ----- camera and microphone: every player publishes one-way calls to every other admitted player ----- */
-var VIDEO={facingMode:'user',width:{ideal:480},frameRate:{ideal:20}},AUDIO={echoCancellation:true,noiseSuppression:true,autoGainControl:true};
+/* small pictures keep phones cool and stretch the relay allowance */
+var MAXBITS=200000,VIDEO={facingMode:'user',width:{ideal:320},frameRate:{ideal:18,max:20}},AUDIO={echoCancellation:true,noiseSuppression:true,autoGainControl:true};
 function gum(c){return navigator.mediaDevices.getUserMedia(c);}
 function quiet(){if(O&&!O.quieted&&window.PDAudio){O.quieted=true;PDAudio.music(false);}}
 function stopLocal(){if(O&&O.local){O.local.getTracks().forEach(function(t){t.stop();});O.local=null;O.cam=false;}}
@@ -1769,18 +1811,19 @@ function mediaStart(){
  O.asking=true;quiet();
  gum({video:VIDEO,audio:AUDIO}).catch(function(){return gum({audio:AUDIO});}).catch(function(){return gum({video:VIDEO});}).then(function(s){
   if(!O)return s.getTracks().forEach(function(t){t.stop();});
-  O.asking=false;O.local=s;O.cam=s.getVideoTracks().length>0;O.mic=s.getAudioTracks().length>0;O.gen++;report();
+  O.asking=false;O.local=s;O.cam=s.getVideoTracks().length>0;O.mic=s.getAudioTracks().length>0;O.gen++;savePrefs({cam:O.cam,mic:O.mic});report();
  }).catch(function(){O.asking=false;netmsg('No camera or microphone (blocked or not found). You can still play; your avatar is shown.','OK',function(){netmsg('');});});
 }
 function camSet(on){
  if(!O.local)return mediaStart();
+ savePrefs({cam:on});
  var audio=O.local.getAudioTracks();
  if(!on){O.local.getVideoTracks().forEach(function(t){t.stop();});O.local=new MediaStream(audio);O.cam=false;O.gen++;report();return;}
  gum({video:VIDEO}).then(function(s){O.local=new MediaStream(audio.concat(s.getVideoTracks()));O.cam=true;O.gen++;report();}).catch(function(){netmsg('The camera could not start.','OK',function(){netmsg('');});});
 }
 function micToggle(){
  if(!O)return;if(!O.local)return mediaStart();
- O.mic=!O.mic;O.local.getAudioTracks().forEach(function(t){t.enabled=O.mic;});report();
+ O.mic=!O.mic;savePrefs({mic:O.mic});O.local.getAudioTracks().forEach(function(t){t.enabled=O.mic;});report();
 }
 function report(){
  var a=!!(O.local&&O.local.getAudioTracks().length&&O.mic),v=!!(O.local&&O.cam);
@@ -1797,9 +1840,17 @@ function mediaChanged(){
  if(!$('#g-online').hidden&&$('#g-onbox').dataset.screen==='lobby')showLobby();
  park();
 }
+function capVideo(call){
+ var pc=call&&call.peerConnection;if(!pc||!pc.getSenders)return;
+ pc.getSenders().forEach(function(s){
+  if(!s.track||s.track.kind!=='video')return;var p=s.getParameters();if(!p.encodings||!p.encodings.length||p.encodings[0].maxBitrate===MAXBITS)return;
+  p.encodings[0].maxBitrate=MAXBITS;p.encodings[0].maxFramerate=20;s.setParameters(p).catch(function(){});
+ });
+}
 function callProof(from,to){return N.mac(O.keys.auth,['call',from,to,O.epoch].join('|'));}
 function syncCalls(){
  if(!O||!O.peer||!O.peer.open)return;
+ Object.keys(O.out).forEach(function(pid){capVideo(O.out[pid].call);});
  var want={};
  if(O.local&&O.local.getTracks().length&&O.epoch&&(O.role==='host'||O.admitted))O.members.forEach(function(m){if(m.on&&m.face!==O.face&&PID.test(m.pid))want[m.pid]=true;});
  Object.keys(O.out).forEach(function(pid){var o=O.out[pid],pc=o.call&&o.call.peerConnection;
@@ -1807,7 +1858,7 @@ function syncCalls(){
   if(!want[pid]||o.gen!==O.gen||o.epoch!==O.epoch||dead){if(o.call)o.call.close();delete O.out[pid];}});
  Object.keys(want).forEach(function(pid){
   if(O.out[pid])return;var o=O.out[pid]={gen:O.gen,epoch:O.epoch,at:Date.now(),call:null},stream=O.local;
-  callProof(O.myId,pid).then(function(p){if(!O||O.out[pid]!==o)return;o.call=O.peer.call(pid,stream,{metadata:{p:p}});if(o.call)o.call.on('error',function(){});});
+  callProof(O.myId,pid).then(function(p){if(!O||O.out[pid]!==o)return;o.call=O.peer.call(pid,stream,{metadata:{p:p}});if(o.call){o.call.on('error',function(){});var pc=o.call.peerConnection;if(pc)pc.addEventListener('connectionstatechange',function(){capVideo(o.call);});}});
  });
  O.waitCalls=O.waitCalls.filter(function(w){if(Date.now()-w.at>15000){w.call.close();return false;}return !admitCall(w.call);});
 }
@@ -1823,7 +1874,7 @@ function admitCall(call){
   call.on('stream',function(s){rec.stream=s;quiet();mediaChanged();});
   call.on('error',function(){});
   call.answer();if(old)old.call.close();
-  setTimeout(function(){if(O&&O.inc[call.peer]===rec&&call.peerConnection&&call.peerConnection.connectionState!=='connected')netmsg('Video with '+FACES[m.face]+' has not connected. Some networks need a relay server, which this game does not have.','OK',function(){netmsg('');});},20000);
+  setTimeout(function(){if(O&&O.inc[call.peer]===rec&&call.peerConnection&&call.peerConnection.connectionState!=='connected')netmsg('Video with '+FACES[m.face]+' has not connected. That network may be blocking it, or the relay allowance may be used up.','OK',function(){netmsg('');});},20000);
  });
  return true;
 }
@@ -1853,30 +1904,143 @@ function park(){
  O.members.forEach(function(m){if(m.face===O.face)return;var s=streamOf(m.face);if(!s)return;var v=mediaEl(m.face,s,false);if(!v.isConnected)box.appendChild(v);if(v.paused)play(v);});
 }
 
+/* ----- invites: a room code (or a passcode room's name) travels in the #fragment, never a passcode ----- */
+var CODE='23456789ABCDEFGHJKMNPQRSTUVWXYZ',STORE_ME='pd-me',STORE_KEYS='pd-keys';
+function newCode(){var out='';while(out.length<10){var b=crypto.getRandomValues(new Uint8Array(1))[0];if(b<256-256%CODE.length)out+=CODE[b%CODE.length];}return out;}
+function asCode(s){var m=/^\s*([2-9A-Z]{5})[- ]?([2-9A-Z]{5})\s*$/i.exec(s);var c=m?(m[1]+m[2]).toUpperCase():'';return c&&c.split('').every(function(x){return CODE.indexOf(x)>=0;})?c:'';}
+function showCode(c){return c.slice(0,5)+'-'+c.slice(5);}
+function codeKeys(code){return N.derive('invite code',code).then(function(k){k.code=code;return k;});}
+function passKeys(room,pass){return N.derive(room,pass).then(function(k){k.room=room.trim().slice(0,40);return k;});}
+function inviteUrl(k){return location.origin+location.pathname+(k.code?'#r='+k.code:'#p='+encodeURIComponent(k.room||'family'));}
+function readInvite(){
+ var h=location.hash,m;
+ if((m=/^#r=([^&]{10,11})$/.exec(h)))return asCode(m[1])?{code:asCode(m[1])}:null;
+ if((m=/^#p=([^&]{1,200})$/.exec(h))){try{var r=decodeURIComponent(m[1]).trim().slice(0,40);return r?{room:r}:null;}catch(e){return null;}}
+ return null;
+}
+function clearHash(){if(location.hash)history.replaceState(null,'',location.pathname+location.search);}
+function prefs(){try{var p=JSON.parse(localStorage.getItem(STORE_ME));return p&&int(p.face,0,3)?{face:p.face,cam:p.cam!==false,mic:p.mic!==false}:null;}catch(e){return null;}}
+function savePrefs(change){var p=prefs()||{face:O?O.face:0,cam:true,mic:true};Object.assign(p,change);try{localStorage.setItem(STORE_ME,JSON.stringify(p));}catch(e){}}
+function keyRing(){try{return JSON.parse(localStorage.getItem(STORE_KEYS))||{};}catch(e){return {};}}
+function roomKey(room){return room.trim().toLowerCase();}
+function remembered(room){var k=keyRing()[roomKey(room)];return k&&Date.now()-k.at<30*86400e3&&PID.test(k.id)&&HEX.test(k.auth)?{id:k.id,auth:k.auth,room:room}:null;}
+function remember(k){if(!k.room)return;var all=keyRing();all[roomKey(k.room)]={id:k.id,auth:k.auth,at:Date.now()};try{localStorage.setItem(STORE_KEYS,JSON.stringify(all));}catch(e){}}
+function unremember(room){var all=keyRing();delete all[roomKey(room)];try{localStorage.setItem(STORE_KEYS,JSON.stringify(all));}catch(e){}}
+function forgetDevice(){forget();try{localStorage.removeItem(STORE_ME);localStorage.removeItem(STORE_KEYS);}catch(e){}clearHash();location.reload();}
+/* browsers built into other apps often cannot use the camera */
+function inApp(){
+ var u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);
+ return /FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\/|Snapchat|Twitter|TikTok|musical_ly|LinkedInApp|MicroMessenger|GSA\//.test(u)||(ios&&/AppleWebKit/.test(u)&&!/Safari\//.test(u)&&!navigator.standalone);
+}
+function copyText(t,done){
+ function no(){done(false);}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){done(true);},no);else no();
+}
+function linkField(url){var i=el('input','g-link');i.readOnly=true;i.value=url;i.onclick=function(){i.select();};return i;}
+function copyButton(url){var b=btn('g-copy','Copy link',function(){copyText(url,function(ok){b.textContent=ok?'Copied':'Press and hold the link to copy';});});return b;}
+function shareFallback(url){
+ var text='Join our Perronepoly Deal game: '+url,body=el('div');
+ body.appendChild(el('p','g-note','Send this to the family group text. Then come back here and keep this page open.'));body.appendChild(linkField(url));
+ var sms=el('a','g-sms','Text it');sms.href='sms:?&body='+encodeURIComponent(text);
+ modal('Notify family',body,[copyButton(url),sms,btn('','Close',closeModal)]);
+}
+function notifyFamily(){
+ if(!O||O.role!=='host')return;var url=inviteUrl(O.keys);
+ /* in the lobby the question box sits under the room screen, so lift it */
+ if(!navigator.share)return shareFallback(url);
+ navigator.share({title:'Perronepoly Deal',text:'Join our Perronepoly Deal game:',url:url}).catch(function(e){if(!e||e.name!=='AbortError')shareFallback(url);});
+}
+function facePicker(face,onPick){
+ var row=el('div','g-faces');
+ FACES.forEach(function(n,i){var x=btn('g-who2'+(i===face?' on':''),'',function(){[].forEach.call(row.children,function(c){c.classList.toggle('on',c===x);});onPick(i);});var f=el('div','g-face');f.appendChild(rawAvatar(i,'happy'));x.appendChild(f);x.appendChild(el('span',null,n));row.appendChild(x);});
+ return row;
+}
+/* what the invite link opens */
+function showInvite(inv,skipCheck){
+ var b=onBox('invite');
+ if(!skipCheck&&inApp()){
+  b.appendChild(el('h3',null,'Open this in Safari'));
+  b.appendChild(el('p','g-note','You are inside another app\u2019s browser, where the camera often does not work. Use that app\u2019s menu and choose "Open in Safari" (or "Open in browser"), or copy this link and paste it into Safari.'));
+  b.appendChild(linkField(location.href));var r=el('div','g-row');r.appendChild(copyButton(location.href));var c=btn('','Try here anyway',function(){showInvite(inv,true);});c.id='g-anyway';r.appendChild(c);b.appendChild(r);return;
+ }
+ var mine=prefs(),face=mine?mine.face:-1,keys=inv.room?remembered(inv.room):null,busy=false;
+ b.appendChild(el('h3',null,'You are invited to play'));
+ var who=el('div');b.appendChild(who);
+ var pass=null;
+ if(inv.room&&!keys){pass=el('input');pass.id='g-pass';pass.type='password';pass.maxLength=80;pass.autocomplete='off';pass.setAttribute('autocapitalize','off');pass.setAttribute('autocorrect','off');var l=el('label','g-field');l.appendChild(el('span',null,'Family passcode (only needed the first time)'));l.appendChild(pass);b.appendChild(l);}
+ var go=el('div','g-row'),err=el('p','g-info');err.id='g-onerr';b.appendChild(go);b.appendChild(err);
+ function join(cam,mic){
+  if(O||busy)return;
+  if(face<0)return formError('Tap your name first.');
+  if(pass){var bad=N.weak(pass.value);if(bad)return formError(bad);}
+  busy=true;formError('Joining...');
+  /* asked for inside the tap, which also lets the phone play everyone's sound */
+  var media=grab(cam,mic);
+  savePrefs({face:face,cam:cam,mic:mic});
+  peerReady().then(function(ok){if(!ok){busy=false;return;}
+   return (keys?Promise.resolve(keys):inv.code?codeKeys(inv.code):passKeys(inv.room,pass.value)).then(function(k){return media.then(function(s){
+    var saved=load(STORE_JOIN);joinStart(k,face,saved&&saved.room.id===k.id?saved.token:'',inv);
+    if(s){O.local=s;O.cam=s.getVideoTracks().length>0;O.mic=mic&&s.getAudioTracks().length>0;s.getAudioTracks().forEach(function(t){t.enabled=mic;});O.gen++;quiet();mediaButtons();}
+    else if(cam||mic)netmsg('No camera or microphone (blocked or not found). You can still play; your avatar is shown.',[['OK',function(){netmsg('');}]]);
+   });});
+  }).catch(function(e){console.error(e);busy=false;formError('This browser cannot join a private room. Open the link in Safari.');});
+ }
+ function draw(picking){
+  who.textContent='';go.textContent='';
+  if(picking){who.appendChild(el('h4',null,'Who are you?'));who.appendChild(facePicker(face,function(i){face=i;formError('');draw(true);}));}
+  else{var f=el('div','g-winface');f.appendChild(rawAvatar(face,'cheer'));var w=el('div','g-win');w.appendChild(f);w.appendChild(el('h4',null,'Hi '+FACES[face]+'!'));who.appendChild(w);}
+  var cam=mine?mine.cam:true,mic=mine?mine.mic:true;
+  var main=btn('go g-big-btn',cam?'Join with video':mic?'Join with sound only':'Join',function(){join(cam,mic);});main.id='g-joinvideo';go.appendChild(main);
+  var alt=cam?btn('','Join without camera',function(){join(false,mic);}):btn('','Join with video',function(){join(true,true);});alt.id='g-joinalt';go.appendChild(alt);
+  if(!picking){var ch=btn('','Not '+FACES[face]+'?',function(){draw(true);});ch.id='g-notme';go.appendChild(ch);}
+  go.appendChild(btn('','Cancel',function(){clearHash();$('#g-online').hidden=true;$('#g-start').hidden=false;}));
+  if(mine||keys)go.appendChild(btn('g-small','Forget this device',forgetDevice));
+ }
+ draw(face<0);
+}
+function grab(cam,mic){
+ if(!(cam||mic)||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return Promise.resolve(null);
+ var want={};if(cam)want.video=VIDEO;if(mic)want.audio=AUDIO;
+ return gum(want).catch(function(e){if(!(cam&&mic))throw e;return gum({audio:AUDIO}).catch(function(){return gum({video:VIDEO});});}).catch(function(){return null;});
+}
+function showClosed(title,text,inv,again){
+ var b=onBox('closed');b.appendChild(el('h3',null,title));var p=el('p','g-note',text);p.id='g-closedtext';b.appendChild(p);
+ var r=el('div','g-row');
+ if(inv||again){var t=btn('go','Try again',function(){if(inv)showInvite(inv,true);else again();});t.id='g-again';r.appendChild(t);}
+ if(inv&&inv.room&&remembered(inv.room))r.appendChild(btn('','Type the passcode again',function(){unremember(inv.room);showInvite(inv,true);}));
+ r.appendChild(btn('','Home',function(){clearHash();location.reload();}));b.appendChild(r);
+}
+function openInvite(){
+ var inv=readInvite();if(!inv||O)return false;
+ try{sessionStorage.removeItem(LIVE);}catch(e){}
+ closeModal();showInvite(inv);return true;
+}
+
 /* ----- home, lock and lobby screens ----- */
 function wrongTry(){try{var a=JSON.parse(sessionStorage.getItem('pd-tries')||'[]').filter(function(t){return Date.now()-t<60000;});a.push(Date.now());sessionStorage.setItem('pd-tries',JSON.stringify(a));}catch(e){}}
 function tooMany(){try{return JSON.parse(sessionStorage.getItem('pd-tries')||'[]').filter(function(t){return Date.now()-t<60000;}).length>=5;}catch(e){return false;}}
 function onBox(screen){var o=$('#g-online');o.hidden=false;$('#g-start').hidden=true;var b=$('#g-onbox');b.textContent='';b.dataset.screen=screen;return b;}
 function peerReady(){return N.load().then(function(){return true;},function(){formError('Could not load the connection library. Check the internet connection and try again.');return false;});}
 function showFamily(){
- var b=onBox('lock'),saved=load(STORE_JOIN),hosted=load(STORE_HOST),face=(saved||hosted||{}).face||0;
+ var b=onBox('lock'),saved=load(STORE_JOIN),hosted=load(STORE_HOST),face=(prefs()||saved||hosted||{}).face||0;
  b.appendChild(el('h3',null,'Play with family'));
- b.appendChild(el('p','g-note','Private room. Everyone types the same room name and passcode. One person creates it and keeps their page open; the others join.'));
+ b.appendChild(el('p','g-note','Private room. One person creates it and keeps their page open; the others join. Leave the passcode empty to get a random room code and an invite link.'));
  var room=el('input');room.id='g-room';room.value='family';room.maxLength=40;
- var pass=el('input');pass.id='g-pass';pass.type='password';pass.maxLength=80;pass.placeholder=N.MIN+'+ characters, e.g. four random words';
- [['Room name',room],['Passcode',pass]].forEach(function(f){f[1].setAttribute('autocapitalize','off');f[1].setAttribute('autocorrect','off');f[1].autocomplete='off';f[1].spellcheck=false;var l=el('label','g-field');l.appendChild(el('span',null,f[0]));l.appendChild(f[1]);b.appendChild(l);});
+ var pass=el('input');pass.id='g-pass';pass.type='password';pass.maxLength=80;pass.placeholder='Empty, '+N.MIN+'+ characters, or a room code';
+ [['Room name',room],['Passcode (optional)',pass]].forEach(function(f){f[1].setAttribute('autocapitalize','off');f[1].setAttribute('autocorrect','off');f[1].autocomplete='off';f[1].spellcheck=false;var l=el('label','g-field');l.appendChild(el('span',null,f[0]));l.appendChild(f[1]);b.appendChild(l);});
  var show=el('label','g-note');var cb=el('input');cb.type='checkbox';cb.onchange=function(){pass.type=cb.checked?'text':'password';};show.appendChild(cb);show.appendChild(document.createTextNode(' Show passcode'));b.appendChild(show);
- b.appendChild(el('h4',null,'Who are you?'));var pickRow=el('div','g-faces');
- FACES.forEach(function(n,i){var x=btn('g-who2'+(i===face?' on':''),'',function(){face=i;[].forEach.call(pickRow.children,function(c){c.classList.toggle('on',c===x);});});var f=el('div','g-face');f.appendChild(rawAvatar(i,'happy'));x.appendChild(f);x.appendChild(el('span',null,n));pickRow.appendChild(x);});
- b.appendChild(pickRow);
+ b.appendChild(el('h4',null,'Who are you?'));b.appendChild(facePicker(face,function(i){face=i;}));
  var row=el('div','g-row'),err=el('p','g-info');err.id='g-onerr';
  function go(role){
-  if(O)return;var bad=N.weak(pass.value);if(bad)return formError(bad);
-  if(!room.value.trim())return formError('Type a room name.');
+  if(O)return;var typed=pass.value,code=asCode(typed);
+  if(!typed.trim()){if(role!=='host')return formError('Type the room code or passcode, or open the invite link.');code=newCode();}
+  else if(code&&role==='host')return formError('Leave the box empty to get a new room code.');
+  else if(!code){var bad=N.weak(typed);if(bad)return formError(bad);if(!room.value.trim())return formError('Type a room name.');}
+  savePrefs({face:face});
   if(tooMany())return formError('Several failed tries. Wait a minute, then try again.');
   formError('Locking the room...');[].forEach.call(b.querySelectorAll('button'),function(x){x.disabled=true;});
   function again(){[].forEach.call(b.querySelectorAll('button'),function(x){x.disabled=false;});}
-  peerReady().then(function(ok){if(!ok)return again();return N.derive(room.value,pass.value).then(function(keys){
+  peerReady().then(function(ok){if(!ok)return again();return (code?codeKeys(code):passKeys(room.value,typed)).then(function(keys){
    pass.value='';if(role==='host'){forget();hostStart(keys,face,null,false);}else{var s=load(STORE_JOIN);joinStart(keys,face,s&&s.room.id===keys.id?s.token:'');}
   });}).catch(function(e){console.error(e);again();formError('This browser cannot open a private room (it needs a secure https page).');});
  }
@@ -1887,7 +2051,7 @@ function showFamily(){
  if(saved)row2.appendChild(btn('','Rejoin the last room',function(){resume('guest');}));
  row2.appendChild(btn('','Back',function(){if(O)return leave();$('#g-online').hidden=true;$('#g-start').hidden=false;}));
  b.appendChild(row2);b.appendChild(err);
- var d=el('details','g-note');d.innerHTML='<summary>What the lock does and does not do</summary><p>The passcode is never written into the game or sent anywhere. It is turned into the room address and a secret key by a slow one-way hash. The host checks that key before letting anyone in or answering any video call. Moves, video and audio go straight between your devices, encrypted by the browser.</p><p>It does not hide your internet address from the other players or from the free public PeerJS service that introduces the devices (it may also relay encrypted traffic). That service could try to guess a weak passcode, so use a long one that you use nowhere else. Anyone you give the passcode to can get in. The host device holds the deck, so the host has to be trusted. This device remembers the room key for 12 hours so you can rejoin; "Leave" erases it.</p>';
+ var d=el('details','g-note');d.innerHTML='<summary>What the lock does and does not do</summary><p>A passcode is never written into the game, a link or a message. The passcode or room code is turned into the room address and a secret key by a slow one-way hash. The host checks that key before letting anyone in or answering any video call. Moves, video and audio go straight between your devices, encrypted by the browser.</p><p>It does not hide your internet address from the other players or from the free public PeerJS service that introduces the devices (if a network blocks a direct connection, the encrypted traffic passes through the Metered relay service). That service could try to guess a weak passcode, so use a long one that you use nowhere else. Anyone who has the passcode, the room code or an invite link with a code can get in, so send it only to family. The host device holds the deck, so the host has to be trusted. This device remembers your name, camera choice and, for passcode rooms, the room key (30 days); "Forget this device" on an invite screen erases them.</p>';
  b.appendChild(d);
 }
 function resume(role){
@@ -1899,6 +2063,8 @@ function showLobby(){
  if(!O||O.game)return;
  var b=onBox('lobby'),host=O.role==='host';
  b.appendChild(el('h3',null,'The room is open'));
+ if(O.keys.code){var c=el('p','g-code',showCode(O.keys.code));c.id='g-code';b.appendChild(c);}
+ if(host){var inv=el('div','g-row'),nb=btn('go g-big-btn','Notify family',notifyFamily);nb.id='g-notify';inv.appendChild(nb);inv.appendChild(linkField(inviteUrl(O.keys)));inv.appendChild(copyButton(inviteUrl(O.keys)));b.appendChild(inv);}
  var list=el('div','g-lobby');
  O.members.slice().sort(function(a,z){return a.face-z.face;}).forEach(function(m){
   var d=el('div','g-mate'),f=el('div','g-pic'),v=videoFor(m.face);d.dataset.face=m.face;
@@ -1928,6 +2094,8 @@ var NETAPI={
  again:function(){if(O.role==='host')hostAgain();else{closeModal();status('Waiting for the host to start the next game.');}}
 };
 $('#g-family').onclick=showFamily;
+$('#g-notifybtn').onclick=notifyFamily;
+addEventListener('hashchange',openInvite);
 $('#g-mic').onclick=micToggle;
 $('#g-leave').onclick=function(){
  modal('Leave the room?',el('p','g-note',O&&O.role==='host'?'You are the host, so the game ends for everyone.':'Your seat waits for you until the host starts a new game.'),[btn('go','Leave',leave),btn('','Stay',closeModal)]);
@@ -1936,7 +2104,7 @@ $('#g-lobbybtn').onclick=function(){if(O&&O.role==='host')hostAgain();};
 $('#g-unmute').onclick=function(){$('#g-unmute').hidden=true;playAll();};
 window.PDOnline={state:function(){return O?{role:O.role,face:O.face,seat:O.order.indexOf(O.face),admitted:O.admitted,up:O.up,members:O.members.map(function(m){return {face:m.face,on:m.on,a:m.a,v:m.v};}),game:O.game,order:O.order,badCalls:O.badCalls||0,fails:O.fails.length,locked:O.lockUntil>Date.now(),inCalls:Object.keys(O.inc).length,roomId:O.keys.id,myId:O.myId}:null;},
  setPace:function(s){if(O)O.pace=s;speed=s;}};
-try{var lr=sessionStorage.getItem(LIVE);if(lr)setTimeout(function(){resume(lr);},50);}catch(e){}
+setTimeout(function(){if(openInvite())return;try{var lr=sessionStorage.getItem(LIVE);if(lr)resume(lr);}catch(e){}},50);
 
 window.PDPlay={refresh:function(){render();landAll();},game:function(){return G;},logs:function(){return logs;},waiting:function(){return !!moveResolve;},setSpeed:function(s){speed=s;SPEEDS.zero=0;},start:start,audit:function(){return {bad:bad.slice(0,5),badCount:bad.length,checks:checks};},camera:function(){return !!stream;}};
 })();
