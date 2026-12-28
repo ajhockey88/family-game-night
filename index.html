@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Perronepoly Deal</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Perronepoly Deal</title><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Perronepoly"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#1c4431"><style>
 *{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",-apple-system,Roboto,Helvetica,Arial,sans-serif;background:#f3ead3;color:#1d241f;line-height:1.4}
 header{background:linear-gradient(#1f4d37,#2c6a46);color:#fbf5e4;padding:18px 12px;text-align:center;border-bottom:8px solid #f2b632}header .logo{display:block;width:min(380px,100%);margin:0 auto}header .logo>text:last-of-type{fill:#ffe3a1}header p{margin:6px 0 0}
 nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}nav a{color:#fbf5e4;border:1px solid #cdbb8a;border-radius:20px;padding:5px 12px;text-decoration:none;font-size:14px}
@@ -345,19 +345,102 @@ body.g-online #g-new,body.g-online #g-watch2,body.g-online:not(.g-hosting) #g-sp
 #g-bar a.g-sms{flex:none;min-height:30px;font-size:11px;padding:0 8px;box-sizing:border-box}
 .g-sms-big{min-height:48px;font-size:16px}
 
+/* undo sits beside End turn */
+#g-mid{grid-template-columns:minmax(0,1fr) auto auto}#g-status{grid-column:1/4}#g-end{grid-column:3;grid-row:1}
+#g-undo{grid-column:2;grid-row:1;margin:0;padding:5px 12px;min-height:34px}
+
+/* your turn: your own tile glows */
+#g-app .g-me.g-myturn .g-tile{box-shadow:0 0 0 3px #ffd54a,0 0 16px 6px #ffd54a;animation:gturn 1.1s ease-in-out infinite alternate}
+@keyframes gturn{from{box-shadow:0 0 0 3px #ffd54a,0 0 8px 2px #ffd54a}to{box-shadow:0 0 0 5px #fff1a8,0 0 26px 10px #ffd54a}}
+
+/* trophy case and the win */
+.g-cups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.g-cupcard{display:flex;flex-direction:column;align-items:center;gap:3px;background:#fffaec;border:2px solid #1f4d37;border-radius:14px;padding:8px 3px;font-size:12px}
+.g-cupcard .g-face{width:58px;height:58px}.g-cupcard span.top{background:#ffd54a;border-radius:8px;padding:0 5px;font-weight:800}
+.g-winrow{display:flex;align-items:flex-end;justify-content:center;gap:10px}.g-cup{width:120px;animation:gcup .8s cubic-bezier(.3,1.7,.5,1) both}.g-cup svg{display:block;width:100%;height:auto}
+@keyframes gcup{from{transform:translateY(40px) scale(.3);opacity:0}}
+#g-confetti{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:80}
+#g-confetti i{position:absolute;top:-20px;width:10px;height:15px;border-radius:2px;animation:gfall linear both}
+@keyframes gfall{to{transform:translate(var(--dx),calc(100dvh + 40px)) rotate(var(--r))}}
+@media (max-width:699px){.g-cups{grid-template-columns:repeat(2,minmax(0,1fr))}.g-winrow .g-winface{width:140px;height:150px}.g-cup{width:92px}}
+/* the bar has no room for this on a phone; it is on the home, room and win screens */
+@media not all and (min-width:700px) and (min-height:600px){#g-trophybtn{display:none}}
+
+/* ===== iPad and other big screens: everyone sits around the table ===== */
+@media (min-width:700px) and (min-height:600px){
+ #g-app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto auto;grid-template-areas:"bar bar bar" "net net net" "left top right" "left center right" "mine mine mine" "hand hand hand";column-gap:8px;min-height:600px}
+ #g-bar{grid-area:bar;flex-wrap:wrap;overflow:visible}#g-net{grid-area:net}#g-opps{display:contents}
+ #g-app #g-opps .g-seat{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;margin:0;padding:6px;--cw:66px;--sh:19px;--fh:52px}
+ /* side seats: the card backs sit over the foot of the tile, leaving room for property and bank */
+ #g-app #g-opps [data-pos=left] .g-fan,#g-app #g-opps [data-pos=right] .g-fan{margin-top:-30px}
+ #g-app #g-opps [data-pos=left]{grid-area:left;margin-left:6px}#g-app #g-opps [data-pos=right]{grid-area:right;margin-right:6px}
+ #g-app #g-opps [data-pos=top]{grid-area:top;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:8px;align-content:start;justify-items:stretch;overflow:hidden auto;max-height:26vh}
+ #g-app[data-n="2"] #g-opps [data-pos=top]{grid-column:1/4;justify-self:center;width:min(760px,calc(100% - 12px))}
+ #g-app #g-opps .g-holder{width:100%;flex:none}
+ #g-app #g-opps [data-pos=top] .g-holder{grid-column:1;grid-row:1/4}#g-app #g-opps [data-pos=top]>:not(.g-holder){grid-column:2}
+ #g-app #g-opps [data-pos=top] .g-sets{max-height:20vh;overflow-y:auto}
+ #g-opps .g-tile{width:100%;max-width:300px;height:clamp(130px,19vh,230px);align-self:center;margin:0 auto}
+ #g-app .g-tile .g-feed{width:100%;height:100%}
+ #g-opps [data-pos=top] .g-tile{max-width:340px;height:clamp(120px,19vh,220px)}
+ #g-app #g-opps .g-bankbox{max-width:260px;align-self:center}#g-opps [data-pos=top] .g-bankbox{justify-self:center}
+ #g-opps .g-stack{--bw:56px;height:36px}
+ #g-app #g-opps .g-bankbox{flex-direction:row;align-items:center;gap:8px}#g-opps .g-bankbox .g-boxhead{flex-direction:column;align-items:flex-start;gap:0;min-width:48px}#g-opps .g-bankbox .g-stack{flex:1}
+ /* side seats: property above the bank, so a tall seat never hides it */
+ #g-app #g-opps [data-pos=left] .g-sets,#g-app #g-opps [data-pos=right] .g-sets{order:1;flex:none}#g-opps [data-pos] .g-bankbox{order:2}#g-opps [data-pos] .g-meta{order:3}
+ /* a drawn face keeps its shape in a wide tile */
+ #g-app .g-seat:not(.g-cam) .g-tile .av{display:block;width:auto;height:100%;aspect-ratio:1;margin:0 auto}
+ #g-app .g-tile .g-name{font-size:14px;line-height:1.4}#g-app .g-badge{width:42px;height:42px}#g-app .g-mark{font-size:30px}
+ .g-fan{height:46px;margin-top:-12px}.g-fan .g-back{width:28px;height:40px;margin-left:-14px}
+ #g-center{grid-area:center;width:auto;margin:10px 0 4px;align-self:stretch;min-height:96px}
+ #g-app[data-n="2"] #g-center{grid-column:1/4;width:min(900px,calc(100% - 12px));justify-self:center}
+ #g-app[data-n="3"] #g-center{grid-row:3/5}
+ #g-app .g-pile{width:68px;height:96px;font-size:13px}#g-draw b{font-size:24px}#g-app #g-disc .g-thumb{--s:.32!important}
+ #g-turn{font-size:17px}#g-status{font-size:14px}
+ #g-mid button{min-height:44px;font-size:15px}
+ #g-mine{grid-area:mine;width:100%;max-width:1180px;justify-self:center;margin:0;flex:none;min-height:0}
+ #g-app #g-mine .g-seat{grid-template-columns:220px minmax(0,1fr) 310px;grid-template-rows:auto;grid-template-areas:"who prop bank";gap:8px;--cw:74px;--sh:22px;--fh:80px}
+ #g-app #g-mine .g-holder{width:220px;align-self:center}#g-app #g-mine .g-tile{width:220px;height:166px;max-width:220px}
+ #g-mine .g-propbox .g-sets{min-height:150px;max-height:max(150px,24vh)}
+ #g-app #g-mine .g-stack{--bw:96px;height:66px}#g-app #g-mine .g-total{font-size:42px}
+ #g-hand{grid-area:hand}#g-app #g-hand .g-thumb{--s:.68!important}
+}
+/* wide screens: side seats are short, so their tile gives up a little height */
+@media (min-width:700px) and (min-height:781px) and (orientation:landscape){#g-app #g-opps [data-pos=left] .g-tile,#g-app #g-opps [data-pos=right] .g-tile{height:clamp(120px,16.5vh,230px)}#g-app #g-opps [data-pos=left],#g-app #g-opps [data-pos=right]{gap:2px;padding:4px}}
+/* shorter landscape screens (Safari with its bars, iPad mini) */
+@media (min-width:700px) and (min-height:600px) and (max-height:780px){
+ #g-opps .g-tile,#g-opps [data-pos=top] .g-tile{height:clamp(96px,17vh,140px)}
+ #g-app #g-mine .g-seat{grid-template-columns:180px minmax(0,1fr) 260px;--cw:64px;--sh:19px;--fh:58px}
+ #g-app #g-mine .g-holder{width:180px}#g-app #g-mine .g-tile{width:180px;height:126px;max-width:180px}
+ #g-mine .g-propbox .g-sets{min-height:112px;max-height:120px}#g-app #g-mine .g-stack{--bw:76px;height:50px}#g-app #g-mine .g-total{font-size:32px}
+ #g-app #g-hand .g-thumb{--s:.52!important}#g-app .g-pile{width:56px;height:74px}#g-app #g-disc .g-thumb{--s:.24!important}
+ #g-center{min-height:80px;margin-top:8px}#g-mid button{min-height:36px}#g-status{font-size:12px}
+ .g-fan{height:38px}.g-fan .g-back{width:23px;height:32px}
+}
+@media (min-width:700px) and (min-height:900px) and (orientation:portrait){
+ #g-app{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr)}
+ #g-opps .g-tile{height:clamp(150px,17vh,240px)}
+ #g-app #g-opps [data-pos=top]{display:flex;flex-direction:column;align-items:center}#g-app #g-opps [data-pos=top]>:not(.g-holder){grid-column:auto}
+ #g-opps [data-pos=top] .g-tile{height:clamp(130px,14vh,200px)}#g-app #g-opps [data-pos=top] .g-sets{max-height:12vh;overflow-y:auto;flex:0 1 auto;min-height:0}
+ #g-app #g-center{flex-wrap:wrap;align-content:center}#g-app #g-center #g-mid{order:3;flex:1 0 100%}
+ #g-app #g-mine .g-seat{grid-template-columns:260px minmax(0,1fr);grid-template-rows:auto auto;grid-template-areas:"prop prop" "who bank"}
+ #g-app #g-mine .g-holder{width:260px}#g-app #g-mine .g-tile{width:260px;height:180px;max-width:260px}
+ #g-mine .g-propbox .g-sets{min-height:150px;max-height:max(150px,18vh)}
+ #g-app #g-mine .g-stack{--bw:120px;height:86px}
+ #g-app #g-hand .g-thumb{--s:.76!important}
+}
+
 </style></head><body>
 <div id="g-app">
  <div id="g-bar">
   <button type="button" id="g-new">New game</button><button type="button" id="g-watch2">Watch a simulated game</button>
   <select id="g-speed" aria-label="Computer speed"><option value="slow">Slow</option><option value="normal" selected>Normal</option><option value="fast">Fast</option><option value="turbo">Turbo</option><option value="realistic">Realistic</option></select>
-  <button type="button" id="g-logbtn">Move log</button><button type="button" id="g-how">How to play</button><button type="button" id="g-react">React</button><button type="button" id="g-cam">Camera on</button><button type="button" id="g-mic" class="g-on-only">Mic on</button><button type="button" id="g-notifybtn" class="g-host-only">Notify family</button><a id="g-textbtn" class="g-sms g-host-only" href="sms:">Text the invite</a><button type="button" id="g-lobbybtn" class="g-host-only">Back to room</button><button type="button" id="g-leave" class="g-on-only">Leave</button>
+  <button type="button" id="g-logbtn">Move log</button><button type="button" id="g-trophybtn">Trophies</button><button type="button" id="g-how">How to play</button><button type="button" id="g-react">React</button><button type="button" id="g-cam">Camera on</button><button type="button" id="g-mic" class="g-on-only">Mic on</button><button type="button" id="g-notifybtn" class="g-host-only">Notify family</button><a id="g-textbtn" class="g-sms g-host-only" href="sms:">Text the invite</a><button type="button" id="g-lobbybtn" class="g-host-only">Back to room</button><button type="button" id="g-leave" class="g-on-only">Leave</button>
   <div class="sndbar"><button id="btnMusic" type="button"></button><button id="btnFx" type="button"></button></div>
  </div>
  <div id="g-net" role="status" hidden></div>
  <div id="g-opps"></div>
  <div id="g-center">
   <div class="g-pile" id="g-draw"><b id="g-deck">106</b><span>Draw</span></div>
-  <div id="g-mid"><div id="g-turn">Pick a player</div><p id="g-status" role="status" aria-live="polite"></p><button type="button" id="g-end" hidden>End turn</button></div>
+  <div id="g-mid"><div id="g-turn">Pick a player</div><p id="g-status" role="status" aria-live="polite"></p><button type="button" id="g-undo" hidden>Undo</button><button type="button" id="g-end" hidden>End turn</button></div>
   <div class="g-pile" id="g-disc">Discard</div>
  </div>
  <div id="g-mine"></div>
@@ -366,7 +449,7 @@ body.g-online #g-new,body.g-online #g-watch2,body.g-online:not(.g-hosting) #g-sp
 <div id="g-banner" hidden></div>
 <div class="g-over" id="g-start"><div class="g-box"><svg class="logo " viewBox="0 0 360 136" role="img" aria-label="Perronepoly Deal, Sandhills Edition"><path id="garc" d="M14 74Q180 22 346 74" fill="none"/><text font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="52" fill="#fff6df" stroke="#173f2c" stroke-width="7" paint-order="stroke" stroke-linejoin="round"><textPath href="#garc" startOffset="50%" text-anchor="middle">Perronepoly</textPath></text><path d="M112 70h140l-16 17 16 17H112z" fill="#f2b632" stroke="#173f2c" stroke-width="3"/><path d="M110 62v49" stroke="#173f2c" stroke-width="5" stroke-linecap="round"/><text x="176" y="98" font-family="Georgia,serif" font-weight="700" font-size="30" letter-spacing="5" text-anchor="middle" fill="#173f2c">DEAL</text><circle cx="274" cy="87" r="11" fill="#fff" stroke="#173f2c" stroke-width="3"/><g fill="#9aa"><circle cx="271" cy="84" r="1.4"/><circle cx="277" cy="86" r="1.4"/><circle cx="273" cy="91" r="1.4"/></g><text x="180" y="129" font-size="12" font-weight="700" letter-spacing="5" text-anchor="middle" fill="#8a4c17" font-family="Segoe UI,sans-serif">SANDHILLS EDITION</text></svg><div class="g-row"><button type="button" class="go g-big-btn" id="g-family">Play with family</button></div><p class="g-note">A private family room with video.</p><h4>Practice vs computer</h4><p class="g-note">Who are you?</p><div id="g-pick"></div>
  <div class="g-row"><label><input type="checkbox" id="g-twists"> Twist cards (optional)</label></div>
- <div class="g-row"><button type="button" class="go" id="g-go">Start practice game</button><button type="button" id="g-watch">Watch a simulated game</button><button type="button" id="g-how2">How to play</button></div></div></div>
+ <div class="g-row"><button type="button" class="go" id="g-go">Start practice game</button><button type="button" id="g-watch">Watch a simulated game</button><button type="button" id="g-how2">How to play</button><button type="button" id="g-trophystart">Trophy case</button></div></div></div>
 <div class="g-over" id="g-online" hidden><div class="g-box" id="g-onbox"></div></div>
 <div id="g-park" aria-hidden="true"></div><button type="button" id="g-unmute" hidden>Tap to see and hear your family</button>
 <div id="g-modal" hidden></div>
@@ -376,6 +459,7 @@ body.g-online #g-new,body.g-online #g-watch2,body.g-online:not(.g-hosting) #g-sp
 <li><b>Your turn:</b> you draw 2 (5 if your hand is empty), then make up to 3 plays. Tap a card to read it large. Drag it to play it.</li>
 <li><b>Drag</b> money to your Bank box, property to your Property box, and action cards to the middle Play area or onto the player you are aiming at. With a keyboard, press Enter on a card for buttons.</li>
 <li><b>Banking property:</b> a property or wild card from your hand can go in the Bank instead, for its card value (one play). From then on it is money only: it never returns to a set, even when paid to someone else. The Anywhere Lie has no value and cannot be banked. Cards already on the property table cannot be moved to the bank.</li>
+<li><b>Undo:</b> before your turn ends you can take back money banked, property laid, a wild card moved or a building added. Cards that act on other players or draw cards cannot be undone.</li>
 <li><b>A play</b> is laying a property, banking a card as money, or using an action. Keep no more than 7 cards at the end of your turn.</li>
 <li><b>Greens Fees</b> charge other players for a color you own. Press the Bet doubles it and counts as a second play.</li>
 <li><b>Paying:</b> use your bank or table cards, never your hand. No change is given. If you cannot cover it, you pay what you have.</li>
@@ -549,18 +633,36 @@ function Runner(g,ctl){
   return false;
  }
 
+ function snapshot(p){
+  return {plays:g.plays,hand:p.hand.slice(),bank:p.bank.slice(),table:p.table.slice(),
+   up:Object.keys(p.up).map(function(c){return [c,p.up[c].club,p.up[c].shop];}),
+   cards:p.hand.concat(p.bank,p.table,upgrades(p)).map(function(x){return [x,x.as,x.banked];})};
+ }
+ function rewind(p,s){
+  g.plays=s.plays;p.hand=s.hand;p.bank=s.bank;p.table=s.table;p.up={};
+  s.up.forEach(function(u){p.up[u[0]]={club:u[1],shop:u[2]};});
+  s.cards.forEach(function(c){var x=c[0];if(c[1]===undefined)delete x.as;else x.as=c[1];if(c[2]===undefined)delete x.banked;else x.banked=c[2];});
+ }
+
  async function turn(resumed){
   var p=g.P[g.turn];
   if(!resumed){if(g.rain===p.i)g.rain=null;g.turns++;g.plays=0;g.max=p.sand?2:3;p.sand=false;
    await say('turn',{p:p.i});await drawCards(p,p.hand.length?2:5);}
-  var bad=0,flips=0;
-  while(g.winner===null&&g.plays<g.max&&p.hand.length){
+  /* undo: only banking, laying property, moving a wild and adding a building, which touch nobody else and
+     show no new cards. Any other action empties the history. A human is held at the end until they end the turn. */
+  var bad=0,flips=0,hist=[];g.undo=0;
+  function held(){return hist.length>0&&!!ctl.holds&&ctl.holds(g,p);}
+  while(g.winner===null&&((g.plays<g.max&&p.hand.length)||held())){
    var m=await ctl.move(g,p);alive();
    if(!m||m.type==='end')break;
+   if(m.type==='undo'){if(!hist.length){if(++bad>5)break;continue;}rewind(p,hist.pop());g.undo=hist.length;await say('undo',{p:p.i});continue;}
    if(m.type==='flip'&&++flips>12)break;
+   var used=m.type==='act'?byId(p.hand,m.id):null,private_=m.type!=='act'||!!used&&(used.k==='club'||used.k==='shop'),snap=snapshot(p);
    if(!(await execute(p,m))){if(++bad>5)break;continue;}
+   if(private_)hist.push(snap);else hist=[];g.undo=hist.length;
    if(findWinner())break;
   }
+  g.undo=0;
   if(g.winner===null&&p.hand.length>7){
    var need=p.hand.length-7,ids=await ctl.discard(g,p,need);alive();
    var out=(ids||[]).map(function(i){return byId(p.hand,i);}).filter(function(x,i,a){return x&&a.indexOf(x)===i;}).slice(0,need);
@@ -596,6 +698,7 @@ function keepValue(p,x){
 function gain(p,add,drop){var t=p.table.slice(),before=score(p),old=add&&add.as;if(drop)remove(p.table,drop);if(add){add.as=bestColor(p,add);p.table.push(add);}var s=score(p)-before;p.table=t;if(add)add.as=old;return s;}
 var AI={
  move:function(g,p){
+  if(g.plays>=g.max)return {type:'end'};
   var opp=g.P.filter(function(q){return q!==p;}),H=p.hand,i,x;
   var has=function(k){return H.filter(function(c){return c.k===k;})[0];};
   var rich=opp.filter(function(q){return payable(q).length;}).sort(function(a,b){return sum(payable(b))-sum(payable(a));});
@@ -764,7 +867,9 @@ var FX={
  ball:function(c,o,t){tone(c,o,t,500,1100,.5,.1);tone(c,o,t+.6,330,110,.16,.55);tone(c,o,t+.6,1700,900,.05,.25,'triangle');tone(c,o,t+.8,260,140,.1,.25);},
  clap:function(c,o,t){[0,.55,1.1].forEach(function(d){clap(c,o,t+d);});},
  watch:function(c,o,t){for(var i=0;i<6;i++)tone(c,o,t+i*.22,i%2?1500:2100,0,.045,.3,'square');},
- emoji:function(c,o,t){tone(c,o,t,620,930,.1,.3,'triangle');}
+ emoji:function(c,o,t){tone(c,o,t,620,930,.1,.3,'triangle');},
+ chime:function(c,o,t){tone(c,o,t,880,0,.35,.3);tone(c,o,t+.16,1318.5,0,.55,.26);},
+ victory:function(c,o,t){[[523.25,0,.14],[659.25,.14,.14],[587.33,.28,.14],[783.99,.42,.22],[880,.68,.12],[783.99,.82,.12],[1046.5,.98,.7]].forEach(function(n){tone(c,o,t+n[1],n[0],0,n[2],.28,'triangle');});tone(c,o,t+.98,659.25,0,.7,.14);tone(c,o,t+.98,783.99,0,.7,.12);}
 };
 if(window.PDAudio)Object.assign(PDAudio.FX,FX);})();</script>
 <script>/* Top layer for card flights: queued, tap to skip, honours reduced motion. */
@@ -967,7 +1072,7 @@ function pick(o){
 var moveResolve=null;
 function giveMove(m){if(moveResolve){var r=moveResolve;moveResolve=null;pending=null;closeModal();render();r(m);}}
 var humanCtl={
- move:function(g,p){return new Promise(function(r){moveResolve=r;pending=r;status('Your turn. Drag a card to your Bank, Property or the Play area.');render();});},
+ move:function(g,p){return new Promise(function(r){moveResolve=r;pending=r;status(g.plays>=g.max?'No plays left. Tap End turn, or Undo.':'Your turn. Drag a card to your Bank, Property or the Play area.');render();});},
  block:async function(g,p,q){
   var what=describe(q.info,q.actor,q.target);
   var v=await pick({title:q.countering?NAMES[q.target.i]+' blocked you':NAMES[q.actor.i]+' is coming after you',note:what,items:[{v:true,label:'Play Provisional Ball'+(q.countering?' (block the block)':'')},{v:false,label:'Let it happen'}]});
@@ -1016,6 +1121,7 @@ var aiCtl={
 };
 function ctlFor(p){return net?net.ctl:p.i===human?humanCtl:aiCtl;}
 var ctl={
+ holds:function(g,p){return net?net.ctl.holds(g,p):p.i===human;},
  move:function(g,p){return ctlFor(p).move(g,p);},
  block:function(g,p,q){return ctlFor(p).block(g,p,q);},
  pay:function(g,p,d,o){return ctlFor(p).pay(g,p,d,o);},
@@ -1048,7 +1154,8 @@ function v(i,plural,single){return who(i)+' '+(i===human?plural:single);}
 function onEvent(g,type,d){
  var p=d.p;
  switch(type){
-  case 'turn':log(p===human?'Your turn.':NAMES[p]+"'s turn.");break;
+  case 'turn':log(p===human?'Your turn.':NAMES[p]+"'s turn.");if(p===human)sfx('chime');break;
+  case 'undo':log(v(p,'take','takes')+' back a move.');sfx('tap');break;
   case 'draw':if(d.n)sfx('flip');break;
   case 'reshuffle':log('The discard pile is shuffled back into the draw pile.');sfx('deal');break;
   case 'bank':log(v(p,'bank','banks')+' $'+d.card.v+(d.card.banked?' ('+d.card.name+', now money only)':'')+'.');sfx('coins');mood(p,'happy','\uD83D\uDCB0');break;
@@ -1063,7 +1170,7 @@ function onEvent(g,type,d){
   case 'broke':log(v(p,'have','has')+' nothing to pay with.');mood(p,'ask','\uD83E\uDD37');break;
   case 'stolen':log(v(p,'take','takes')+' '+d.cards.map(function(c){return c.name;}).join(', ')+' from '+(d.from===human?'you':NAMES[d.from])+'.');sfx('thwack');mood(p,'cheer','\uD83D\uDE08');mood(d.from,'shock','\uD83D\uDE31');if(human!==null&&d.from!==human&&!net&&g.rand()<.35)setTimeout(function(){if(G===g)popSticker(d.from,d.from,['mine','shock','Hands off my set!'],true);},300);break;
   case 'discard':log(v(p,'discard','discards')+' '+d.n+' card'+(d.n===1?'':'s')+'.');break;
-  case 'win':log(v(p,'win','wins')+' the game!');sfx('cheer');g.P.forEach(function(q){mood(q.i,q.i===p?'cheer':'shock',q.i===p?'\uD83C\uDFC6':'\uD83D\uDC4F');});setTimeout(function(){if(G===g)showWin(p);},500);break;
+  case 'win':log(v(p,'win','wins')+' the game!');g.P.forEach(function(q){mood(q.i,q.i===p?'cheer':'shock',q.i===p?'\uD83C\uDFC6':'\uD83D\uDC4F');});setTimeout(function(){if(G===g)showWin(p);},500);break;
  }
 }
 var bt;function banner(t){var b=$('#g-banner');b.textContent=t;b.hidden=false;b.classList.remove('boing');void b.offsetWidth;b.classList.add('boing');clearTimeout(bt);bt=setTimeout(function(){b.hidden=true;},Math.max(600,SPEEDS[speed]*1.3));}
@@ -1115,16 +1222,20 @@ function audit(g,type){
 /* ---------- table ---------- */
 function layout(){
  tiles={};var opp=$('#g-opps');opp.textContent='';$('#g-mine').textContent='';
+ $('#g-app').dataset.n=G.P.length;
  $('#g-opps').style.gridTemplateColumns=G.P.length<4?'repeat('+(G.P.length-1)+',minmax(0,1fr))':'';
  G.P.forEach(function(p){
   var mine=p.i===me,root=el('div',mine?'g-seat g-me':'g-seat'),tile=el('div','g-tile'),feed=el('div','g-feed'),badge=el('div','g-badge'),mark=el('div','g-mark'),name=el('div','g-name'),sets=el('div','g-sets'),meta=el('div','g-meta'),bank=btn('g-bankbox','',function(){showBank(G.P[p.i]);});
   name.textContent=NAMES[p.i];var holder=el('div','g-holder'),fan=p.i===human?null:el('div','g-fan');tile.appendChild(feed);tile.appendChild(badge);tile.appendChild(mark);tile.appendChild(name);
   holder.appendChild(tile);if(fan)holder.appendChild(fan);root.appendChild(holder);
   if(mine){var prop=el('div','g-propbox'),head=el('div','g-boxhead');head.appendChild(el('span',null,'PROPERTY'));head.appendChild(meta);prop.appendChild(head);prop.appendChild(sets);prop.appendChild(el('div','g-wc'));root.appendChild(prop);root.appendChild(bank);}
-  else{root.dataset.seat=p.i;root.appendChild(bank);root.appendChild(sets);root.appendChild(meta);}
+  else{root.dataset.pos=seatPos(p.i);root.dataset.seat=p.i;root.appendChild(bank);root.appendChild(sets);root.appendChild(meta);}
   (mine?$('#g-mine'):opp).appendChild(root);tiles[p.i]={root:root,feed:feed,badge:badge,mark:mark,sets:sets,bank:bank,meta:meta,holder:holder,fan:fan,count:-1,shown:null,seen:null,incoming:{}};
  });
 }
+/* on a big screen the others sit around the table in turn order: next player on your left */
+function seatPos(i){var n=G.P.length,k=(i-me+n)%n;return n===2?'top':n===3?['','left','right'][k]:['','left','top','right'][k];}
+var PAD=matchMedia('(min-width:700px) and (min-height:600px)');
 function localVideo(){
  if(!stream||human===null)return null;
  if(!camEl||camEl.srcObject!==stream){camEl=el('video');camEl.muted=true;camEl.autoplay=true;camEl.playsInline=true;camEl.setAttribute('playsinline','');camEl.setAttribute('muted','');camEl.srcObject=stream;camEl.addEventListener('loadedmetadata',sizeCams);camEl.addEventListener('resize',sizeCams);}
@@ -1145,6 +1256,9 @@ function sizeCam(i){
  var t=tiles[i];if(!t)return;var seat=t.root,tile=t.feed.parentNode,v=t.feed.querySelector('video');
  if(!v){clearCam(i);return;}
  if(!v.videoWidth||!v.videoHeight)return;
+ /* big screen: the style sheet sets the largest box, the tile takes the picture's shape inside it */
+ if(PAD.matches){clearCam(i);var bw=tile.clientWidth,bh=tile.clientHeight,r=v.videoWidth/v.videoHeight;if(!bw||!bh)return;var h=Math.min(bh,bw/r);
+  tile.style.width=h*r+'px';tile.style.height=h+'px';tile.style.maxWidth='none';tile.style.alignSelf='center';return;}
  var a=v.videoWidth/v.videoHeight,portrait=innerHeight>innerWidth,mine=i===me,maxW,maxH;
  if(mine){maxH=portrait?Math.min(130,Math.max(96,innerHeight*.19)):Math.min(190,Math.max(110,innerHeight*.3));
   maxW=portrait?Math.min(100,innerWidth*.26):Math.min(230,innerWidth*.3);}
@@ -1187,7 +1301,7 @@ function render(){
  if(!G)return;cancelDrag();
  G.P.forEach(function(p){var t=tiles[p.i];if(!t)return;
   paintFan(t,p);
-  t.root.classList.toggle('g-turn',G.turn===p.i&&G.winner===null);paintFace(p.i);
+  t.root.classList.toggle('g-turn',G.turn===p.i&&G.winner===null);t.root.classList.toggle('g-myturn',p.i===human&&G.turn===p.i&&G.winner===null);paintFace(p.i);
   var sy=t.sets.scrollTop;t.sets.textContent='';t.sets.appendChild(setsFor(p));t.sets.scrollTop=sy;
   paintBank(t,p);
   var won=Math.min(3,E.completeColors(p).length);
@@ -1198,7 +1312,7 @@ function render(){
  var top=$('#g-disc');top.textContent='';if(G.discard.length)top.appendChild(thumb(G.discard[G.discard.length-1],.23));else top.textContent='Discard';
  var myTurn=human!==null&&G.turn===human&&G.winner===null;
  $('#g-turn').textContent=G.winner!==null?'Game over':(myTurn?'Your turn':NAMES[G.turn]+"'s turn")+' \u00b7 '+Math.max(0,G.max-G.plays)+(G.max-G.plays===1?' play left':' plays left')+(G.rain!==null?' \u00b7 Rain Delay':'');
- $('#g-end').hidden=!(myTurn&&moveResolve);
+ $('#g-end').hidden=!(myTurn&&moveResolve);$('#g-undo').hidden=!(myTurn&&moveResolve&&G.undo>0);
  var hand=$('#g-hand'),sx=hand.scrollLeft;hand.textContent='';hand.hidden=human===null;
  if(human!==null){G.P[human].hand.forEach(function(c){
   /* detail 0 means the keyboard (or a switch control) pressed it */
@@ -1237,6 +1351,7 @@ function judge(c,kind,t){
  function no(why){return {ok:false,why:why};}function yes(fn){return {ok:true,go:fn};}
  if(!t)return no('Drop it on a glowing box.');
  if(!myMove())return no('You can play on your turn.');
+ if(kind!=='wild'&&G.plays>=G.max)return no('No plays left. End your turn, or undo.');
  var p=G.P[human];
  if(kind==='wild'){
   if(t.type!=='prop')return no('A card on the table stays a property. Drop it on a property color.');
@@ -1333,10 +1448,10 @@ function usable(p,c){
  return '';
 }
 function openCard(c,kb){
- var p=G.P[human],mine=myMove(),body=el('div','g-big'),bs=[];body.appendChild(cardEl(c));
+ var p=G.P[human],spent=myMove()&&G.plays>=G.max,mine=myMove()&&!spent,body=el('div','g-big'),bs=[];body.appendChild(cardEl(c));
  var prop=c.t==='prop'||c.t==='wild',why=mine&&!(c.t==='money'||prop)?usable(p,c):'';
  body.appendChild(el('p','g-what',hintFor(c)));
- if(!mine)body.appendChild(el('p','g-note','You can play this on your turn.'));
+ if(!mine)body.appendChild(el('p','g-note',spent?'No plays left. End your turn, or undo.':'You can play this on your turn.'));
  else{
   if(why)body.appendChild(el('p','g-note','Right now: '+why+(c.v>0?' You can still bank it.':'')));
   /* keyboard fallback: these appear only when the card was opened without a pointer */
@@ -1375,13 +1490,22 @@ async function useCard(c,preset){
  }
  if(live())giveMove(m);
 }
+var CUP='<svg viewBox="0 0 120 150" aria-hidden="true"><path d="M30 22H10q0 40 34 46M90 22h20q0 40-34 46" fill="none" stroke="#c8901c" stroke-width="9" stroke-linecap="round"/><path d="M28 12h64v34q0 36-32 42-32-6-32-42z" fill="#f2b632" stroke="#8a5d0c" stroke-width="3"/><path d="M38 20v26q0 20 14 30" fill="none" stroke="#fff3c4" stroke-width="7" stroke-linecap="round"/><path d="M52 86h16l4 30H48z" fill="#d99f22" stroke="#8a5d0c" stroke-width="3"/><rect x="32" y="114" width="56" height="28" rx="5" fill="#1f4d37" stroke="#8a5d0c" stroke-width="3"/><circle cx="60" cy="42" r="14" fill="#fffdf3" stroke="#8a5d0c" stroke-width="2"/><g stroke="#c9c2a8" stroke-width="1.5"><path d="M53 38h2M60 35h2M66 40h2M56 46h2M63 48h2"/></g></svg>';
+function confetti(){
+ noConfetti();if(RM.matches)return;var box=el('div');box.id='g-confetti';box.setAttribute('aria-hidden','true');
+ var cols=['#ffd54a','#ff6b57','#7fc4d8','#8fd08a','#d6568c','#fffaec'];
+ for(var i=0;i<110;i++){var c=el('i');c.style.left=Math.random()*100+'%';c.style.background=cols[i%cols.length];c.style.animationDelay=(Math.random()*1.6)+'s';c.style.animationDuration=(2.2+Math.random()*2)+'s';c.style.setProperty('--dx',(Math.random()*160-80)+'px');c.style.setProperty('--r',(Math.random()*900-450)+'deg');box.appendChild(c);}
+ document.body.appendChild(box);setTimeout(function(){box.remove();},6000);
+}
+function noConfetti(){var c=$('#g-confetti');if(c)c.remove();}
 function showWin(p){
- var b=el('div','g-win'),f=el('div','g-winface');f.appendChild(avatar(p,'cheer'));b.appendChild(f);b.appendChild(el('p',null,E.completeColors(G.P[p]).map(function(c){return E.C[c].n;}).join(', ')));
- modal((p===human?'You win!':NAMES[p]+' wins!'),b,[btn('go','New game',showStart),btn('','Look at the table',closeModal)]);
+ var b=el('div','g-win'),row=el('div','g-winrow'),f=el('div','g-winface');f.appendChild(avatar(p,'cheer'));row.appendChild(f);row.appendChild(el('div','g-cup',CUP));b.appendChild(row);b.appendChild(el('p',null,E.completeColors(G.P[p]).map(function(c){return E.C[c].n;}).join(', ')));
+ var bs=[btn('go','New game',showStart),btn('','Look at the table',closeModal)];if(net)bs.push(btn('','Trophy case',showTrophies));
+ modal((p===human?'You win!':NAMES[p]+' wins!'),b,bs,'g-winbox');sfx('victory');confetti();
 }
 
 /* ---------- starting ---------- */
-function stopGame(){cancelDrag();cancelThinks();dropSrc=null;[].forEach.call(document.querySelectorAll('.g-billfly,.g-float'),function(x){x.remove();});if(G)G.dead=true;PDStage.clear();var r=pending||moveResolve;pending=null;moveResolve=null;closeModal();if(r)r(null);moods={};$('#g-banner').hidden=true;}
+function stopGame(){noConfetti();cancelDrag();cancelThinks();dropSrc=null;[].forEach.call(document.querySelectorAll('.g-billfly,.g-float'),function(x){x.remove();});if(G)G.dead=true;PDStage.clear();var r=pending||moveResolve;pending=null;moveResolve=null;closeModal();if(r)r(null);moods={};$('#g-banner').hidden=true;}
 function start(seat,watch){
  stopGame();me=seat;human=watch?null:seat;logs=[];
  if(watch&&stream)camOff();
@@ -1435,6 +1559,7 @@ $('#g-new').onclick=showStart;
 $('#g-watch2').onclick=function(){start(me,true);};
 $('#g-speed').onchange=function(){speed=this.value;};
 $('#g-end').onclick=function(){giveMove({type:'end'});};
+$('#g-undo').onclick=function(){giveMove({type:'undo'});};
 $('#g-react').onclick=openReact;
 $('#g-cam').onclick=camToggle;
 $('#g-how').onclick=$('#g-how2').onclick=function(){$('#g-help').hidden=false;};
@@ -1444,7 +1569,7 @@ $('#g-logbtn').onclick=function(){$('#g-logbox').hidden=false;renderLog();};
    The host runs the only engine. Everyone else sends intents and receives their own view.
    Peers only ever send numbers, flags, ids and fixed keywords; no peer text is shown. */
 var N=PDNet,CARDS=E.build(D.propNames,true),FACES=D.names,O=null;
-var ENAMES=['turn','draw','reshuffle','bank','prop','set','flip','upgrade','rent','act','block','pay','broke','stolen','discard','win'];
+var ENAMES=['undo','turn','draw','reshuffle','bank','prop','set','flip','upgrade','rent','act','block','pay','broke','stolen','discard','win'];
 var PID=/^pd-[0-9a-f]{32}$/,HEX=/^[0-9a-f]{8,64}$/,STORE_HOST='pd-host',STORE_JOIN='pd-join',LIVE='pd-live';
 function int(x,a,b){return typeof x==='number'&&x===Math.floor(x)&&x>=a&&x<=b;}
 function ids(a){return Array.isArray(a)?a.filter(function(x){return int(x,0,CARDS.length-1);}).slice(0,CARDS.length):[];}
@@ -1460,7 +1585,7 @@ function untup(t){
  var c=Object.assign({},CARDS[t[0]]);if(E.ORDER.indexOf(t[1])>=0)c.as=t[1];if(t[2])c.banked=true;return c;
 }
 function view(g,seat){
- return {deck:g.draw.length,top:g.discard.length?tup(g.discard[g.discard.length-1]):0,turn:g.turn,plays:g.plays,max:g.max,rain:g.rain===null?-1:g.rain,win:g.winner===null?-1:g.winner,
+ return {deck:g.draw.length,top:g.discard.length?tup(g.discard[g.discard.length-1]):0,turn:g.turn,plays:g.plays,max:g.max,rain:g.rain===null?-1:g.rain,win:g.winner===null?-1:g.winner,un:g.undo||0,
   P:g.P.map(function(p){return {h:p.i===seat?p.hand.map(tup):p.hand.length,b:p.bank.map(tup),t:p.table.map(tup),s:p.sand?1:0,
    u:E.ORDER.filter(function(c){var u=p.up[c];return u&&(u.club||u.shop);}).map(function(c){var u=p.up[c];return [c,u.club?tup(u.club):0,u.shop?tup(u.shop):0];})};})};
 }
@@ -1468,7 +1593,7 @@ function applyView(v){
  if(!v||!G||!Array.isArray(v.P)||v.P.length!==G.P.length)throw new Error('bad view');
  G.draw={length:int(v.deck,0,200)?v.deck:0};G.discard=v.top?[untup(v.top)]:[];
  G.turn=int(v.turn,0,G.P.length-1)?v.turn:0;G.plays=int(v.plays,0,9)?v.plays:0;G.max=int(v.max,0,9)?v.max:3;
- G.rain=int(v.rain,0,3)?v.rain:null;G.winner=int(v.win,0,G.P.length-1)?v.win:null;
+ G.rain=int(v.rain,0,3)?v.rain:null;G.winner=int(v.win,0,G.P.length-1)?v.win:null;G.undo=int(v.un,0,99)?v.un:0;
  G.P.forEach(function(p,i){var s=v.P[i];
   if(Array.isArray(s.h))p.hand=s.h.map(untup);else{p.hand=[];for(var k=0;k<(int(s.h,0,120)?s.h:0);k++)p.hand.push({});}
   p.bank=s.b.map(untup);p.table=s.t.map(untup);p.sand=!!s.s;p.up={};
@@ -1491,7 +1616,7 @@ function cleanReply(kind,v){
  if(kind==='block')return v===true;
  if(kind==='pay'||kind==='discard'||kind==='wash')return ids(v);
  if(kind==='peek')return null;
- if(!v||['end','bank','prop','act','flip'].indexOf(v.type)<0)return {type:'bad'};
+ if(!v||['end','undo','bank','prop','act','flip'].indexOf(v.type)<0)return {type:'bad'};
  var m={type:v.type};
  ['id','take','give','press'].forEach(function(k){if(int(v[k],0,CARDS.length-1))m[k]=v[k];});
  if(int(v.target,0,G.P.length-1))m.target=v.target;
@@ -1597,7 +1722,7 @@ function onGuest(conn){
    m.token=m.token||N.rand(16);m.conn=conn;m.pid=conn.peer;m.on=true;m.a=m.v=false;m.seen=Date.now();member_=m;settled();
    if(O.ai[m.face])delete O.ai[m.face];
    return N.mac(O.keys.auth,['host',msg.n,nonce,conn.peer,O.myId,cfp,hfp].join('|')).then(function(proof){
-    send(conn,{t:'welcome',p:proof,face:m.face,token:m.token});
+    send(conn,{t:'welcome',p:proof,face:m.face,token:m.token});sendTrophies(conn,trophies());
     pushLobby();
     if(O.game&&G){var s=seatOf(m.face);send(conn,{t:'start',order:O.order,you:s,v:view(G,s)});if(O.ask&&O.ask.face===m.face)sendAsk();}
     netNotice();saveHost();
@@ -1638,6 +1763,7 @@ function pushLobby(){
  mediaChanged();
 }
 function broadcast(g,type,d){
+ recordTrophy(g,type,d);
  O.members.forEach(function(m){var s=seatOf(m.face);if(!m.conn||s<0)return;tap(g,s,{t:'ev',e:type,d:encData(d),v:view(g,s)},m.conn);});
 }
 /* tests record what each guest is sent beside what was hidden at that moment */
@@ -1659,6 +1785,7 @@ function remoteCtl(face){
 }
 function ownerCtl(p){var f=O.order[p.i];return O.ai[f]?aiCtl:f===O.face?humanCtl:remoteCtl(f);}
 var HOSTCTL={
+ holds:function(g,p){return ownerCtl(p)!==aiCtl;},
  move:function(g,p){saveHost();O.members.forEach(function(m){send(m.conn,{t:'wait',s:p.i});});return ownerCtl(p).move(g,p);},
  block:function(g,p,q){return ownerCtl(p).block(g,p,q);},
  pay:function(g,p,d,o){return ownerCtl(p).pay(g,p,d,o);},
@@ -1678,13 +1805,13 @@ function hostNewGame(){
  var order=humans.concat(bots).sort();if(order.length<2)return formError('You need at least two players. Add a computer player or wait for someone to join.');
  stopGame();O.ask=null;O.ai={};bots.forEach(function(f){O.ai[f]=true;});
  O.members=O.members.filter(function(m){return m.on;});O.game=true;table(order,order.indexOf(O.face));
- G=E.create({names:NAMES,propNames:D.propNames,twists:O.tw,first:Math.floor(Math.random()*order.length)});
+ G=E.create({names:NAMES,propNames:D.propNames,twists:O.tw,first:Math.floor(Math.random()*order.length)});G.tid=N.rand(8);
  layout();render();sfx('deal');log('New family game.');
  pushLobby();O.members.forEach(function(m){var s=seatOf(m.face);if(m.conn)tap(G,s,{t:'start',order:order,you:s,fresh:1,v:view(G,s)},m.conn);});
  run(G,'run');
 }
 function resumeGame(snapshot){
- table(O.order,O.order.indexOf(O.face));G=E.restore(snapshot);layout();render();landAll();log('Game resumed.');
+ table(O.order,O.order.indexOf(O.face));G=E.restore(snapshot);if(!G.tid)G.tid=N.rand(8);layout();render();landAll();log('Game resumed.');
  pushLobby();netNotice();run(G,'resume');
 }
 function run(g,how){
@@ -1783,6 +1910,7 @@ function fromHost(msg){
   });
  }else if(msg.t==='ev'&&ENAMES.indexOf(msg.e)>=0){
   queue(function(){if(!G)return;if(msg.e!=='flip')cancelAsk();speed=O.backlog>5?'turbo':O.pace||'normal';var d=decData(msg.d);return present(G,msg.e,d,function(){applyView(msg.v);});});
+ }else if(msg.t==='trophy'){mergeTrophies(msg.r);
  }else if(msg.t==='ask'){queue(function(){if(G)answer(msg);});}
  else if(msg.t==='wait'){queue(function(){if(G&&int(msg.s,0,G.P.length-1)&&msg.s!==me)status(NAMES[msg.s]+' is playing...');});}
  else if(msg.t==='react'){var r=cleanReact(msg,msg.from);if(r)showReact(r);}
@@ -2114,13 +2242,51 @@ function showLobby(){
   var tl=el('label'),tc=el('input');tc.type='checkbox';tc.id='g-tw2';tc.checked=O.tw;tc.onchange=function(){O.tw=tc.checked;pushLobby();saveHost();};tl.appendChild(tc);tl.appendChild(document.createTextNode(' Twist cards'));row.appendChild(tl);
  }else row.appendChild(el('span',null,'Waiting for the host to start'+(O.fill?' ('+O.fill+' computer player'+(O.fill>1?'s':'')+')':'')+'...'));
  b.appendChild(row);
- var row2=el('div','g-row');
+ var row2=el('div','g-row');var tr=btn('','Trophy case',showTrophies);tr.id='g-trophylobby';row2.appendChild(tr);
  var cam=btn('',O.cam?'Camera off':O.local?'Camera on':'Turn on camera and mic',function(){O.local?camSet(!O.cam):mediaStart();});cam.id='g-lcam';row2.appendChild(cam);
  if(O.local)row2.appendChild(btn('',O.mic?'Mute mic':'Unmute mic',micToggle));
  if(host){var s=btn('go','Start the game',hostNewGame);s.id='g-begin';s.disabled=humans+O.fill<2;row2.appendChild(s);}
  row2.appendChild(btn('','Leave',leave));b.appendChild(row2);
  var err=el('p','g-info');err.id='g-onerr';b.appendChild(err);
 }
+/* ----- family trophy case -----
+   One record per family game: [game id, winner (-1 none), sets stolen by each of the four].
+   The host writes them and sends them out; every device keeps a merged copy, so nothing is counted twice. */
+var STORE_CUPS='pd-trophies',CUPS_MAX=500;
+function cleanCups(a){
+ return Array.isArray(a)?a.slice(-CUPS_MAX).filter(function(r){return Array.isArray(r)&&r.length===6&&typeof r[0]==='string'&&HEX.test(r[0])&&int(r[1],-1,3)&&r.slice(2).every(function(n){return int(n,0,99);});}).map(function(r){return r.slice();}):[];
+}
+function trophies(){try{return cleanCups(JSON.parse(localStorage.getItem(STORE_CUPS)));}catch(e){return [];}}
+function mergeTrophies(list){
+ var all=trophies(),by={};all.forEach(function(r){by[r[0]]=r;});
+ cleanCups(list).forEach(function(r){var old=by[r[0]];if(!old){all.push(r);by[r[0]]=r;return;}if(r[1]>=0)old[1]=r[1];for(var i=2;i<6;i++)old[i]=Math.max(old[i],r[i]);});
+ try{localStorage.setItem(STORE_CUPS,JSON.stringify(all.slice(-CUPS_MAX)));}catch(e){}
+}
+/* in pieces: a data message has a size limit */
+function sendTrophies(conn,list){for(var i=0;i<list.length;i+=100)send(conn,{t:'trophy',r:list.slice(i,i+100)});}
+/* only people are credited, never computer players; a takeover is the only way to steal a whole set */
+function recordTrophy(g,type,d){
+ if(type!=='win'&&!(type==='stolen'&&d.color))return;
+ var face=O.order[d.p];if(!g.tid||face===undefined||O.ai[face])return;
+ if(!g.loot)g.loot=[0,0,0,0];if(type==='stolen')g.loot[face]++;
+ var rec=[g.tid,type==='win'?face:-1].concat(g.loot);
+ mergeTrophies([rec]);O.members.forEach(function(m){sendTrophies(m.conn,[rec]);});
+}
+function showTrophies(){
+ /* never cover a question the game is waiting on */
+ if(!$('#g-modal').hidden&&pending)return;
+ var list=trophies(),wins=[0,0,0,0],loot=[0,0,0,0];
+ list.forEach(function(r){if(r[1]>=0)wins[r[1]]++;for(var i=0;i<4;i++)loot[i]+=r[i+2];});
+ var body=el('div'),row=el('div','g-cups'),mw=Math.max.apply(null,wins),ml=Math.max.apply(null,loot);
+ FACES.forEach(function(n,i){
+  var c=el('div','g-cupcard'),f=el('div','g-face');f.appendChild(rawAvatar(i,(mw&&wins[i]===mw)?'cheer':'happy'));c.appendChild(f);c.appendChild(el('b',null,n));
+  c.appendChild(el('span','g-cupwin'+(mw&&wins[i]===mw?' top':''),'\uD83C\uDFC6 '+wins[i]+(wins[i]===1?' win':' wins')));
+  c.appendChild(el('span','g-cuploot'+(ml&&loot[i]===ml?' top':''),'\uD83D\uDE08 '+loot[i]+(loot[i]===1?' set':' sets')+' stolen'));row.appendChild(c);});
+ body.appendChild(row);
+ body.appendChild(el('p','g-note',(list.length?'':'No family games recorded yet. ')+'Counts online family games. Practice games and computer players are not counted.'));
+ modal('Family trophy case',body,[btn('go','Close',closeModal)]);
+}
+
 var NETAPI={
  ctl:HOSTCTL,
  broadcast:function(g,type,d){if(O.role==='host')broadcast(g,type,d);},
@@ -2130,6 +2296,7 @@ var NETAPI={
  again:function(){if(O.role==='host')hostAgain();else{closeModal();status('Waiting for the host to start the next game.');}}
 };
 $('#g-family').onclick=showFamily;
+$('#g-trophystart').onclick=$('#g-trophybtn').onclick=showTrophies;
 $('#g-notifybtn').onclick=notifyFamily;
 addEventListener('hashchange',openInvite);
 $('#g-mic').onclick=micToggle;
@@ -2138,7 +2305,7 @@ $('#g-leave').onclick=function(){
 };
 $('#g-lobbybtn').onclick=function(){if(O&&O.role==='host')hostAgain();};
 $('#g-unmute').onclick=function(){$('#g-unmute').hidden=true;playAll();};
-window.PDOnline={state:function(){return O?{role:O.role,face:O.face,seat:O.order.indexOf(O.face),admitted:O.admitted,up:O.up,members:O.members.map(function(m){return {face:m.face,on:m.on,a:m.a,v:m.v};}),game:O.game,order:O.order,badCalls:O.badCalls||0,fails:O.fails.length,locked:O.lockUntil>Date.now(),inCalls:Object.keys(O.inc).length,roomId:O.keys.id,myId:O.myId}:null;},
+window.PDOnline={trophies:trophies,state:function(){return O?{role:O.role,face:O.face,seat:O.order.indexOf(O.face),admitted:O.admitted,up:O.up,members:O.members.map(function(m){return {face:m.face,on:m.on,a:m.a,v:m.v};}),game:O.game,order:O.order,badCalls:O.badCalls||0,fails:O.fails.length,locked:O.lockUntil>Date.now(),inCalls:Object.keys(O.inc).length,roomId:O.keys.id,myId:O.myId}:null;},
  setPace:function(s){if(O)O.pace=s;speed=s;}};
 setTimeout(function(){if(openInvite())return;try{var lr=sessionStorage.getItem(LIVE);if(lr)resume(lr);}catch(e){}},50);
 
