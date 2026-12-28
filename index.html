@@ -319,6 +319,8 @@ html,body{overscroll-behavior:none}
 @media (max-width:699px) and (min-height:760px){#g-bar{gap:3px}#g-bar button,#g-bar select,#g-bar .sndbar button{font-size:11px;padding:3px 7px;min-height:30px}#g-bar .sndbar{gap:3px}}
 /* fixed widths: the first tap changes the music label, which must not shift the other buttons */
 #g-bar .sndbar #btnMusic{width:140px;white-space:nowrap;padding-left:2px;padding-right:2px}#g-bar .sndbar #btnFx{width:104px;white-space:nowrap;padding-left:2px;padding-right:2px}
+/* a computer player considering a face-down card (Realistic speed) */
+.g-fan .g-back.g-lift{translate:0 -10px;transition:translate .3s ease;z-index:6}
 
 /* online room screens and controls */
 body:not(.g-online) .g-on-only,body:not(.g-hosting) .g-host-only{display:none!important}
@@ -347,7 +349,7 @@ body.g-online #g-new,body.g-online #g-watch2,body.g-online:not(.g-hosting) #g-sp
 <div id="g-app">
  <div id="g-bar">
   <button type="button" id="g-new">New game</button><button type="button" id="g-watch2">Watch a simulated game</button>
-  <select id="g-speed" aria-label="Computer speed"><option value="slow">Slow</option><option value="normal" selected>Normal</option><option value="fast">Fast</option><option value="turbo">Turbo</option></select>
+  <select id="g-speed" aria-label="Computer speed"><option value="slow">Slow</option><option value="normal" selected>Normal</option><option value="fast">Fast</option><option value="turbo">Turbo</option><option value="realistic">Realistic</option></select>
   <button type="button" id="g-logbtn">Move log</button><button type="button" id="g-how">How to play</button><button type="button" id="g-react">React</button><button type="button" id="g-cam">Camera on</button><button type="button" id="g-mic" class="g-on-only">Mic on</button><button type="button" id="g-notifybtn" class="g-host-only">Notify family</button><a id="g-textbtn" class="g-sms g-host-only" href="sms:">Text the invite</a><button type="button" id="g-lobbybtn" class="g-host-only">Back to room</button><button type="button" id="g-leave" class="g-on-only">Leave</button>
   <div class="sndbar"><button id="btnMusic" type="button"></button><button id="btnFx" type="button"></button></div>
  </div>
@@ -808,7 +810,7 @@ return {
 <script>(function(){
 'use strict';
 var E=PDEngine,D=PDData,$=function(s){return document.querySelector(s);};
-var NAMES=D.names,FACE=[0,1,2,3],net=null,SPEEDS={slow:1700,normal:1000,fast:420,turbo:60};
+var NAMES=D.names,FACE=[0,1,2,3],net=null,SPEEDS={slow:1700,normal:1000,fast:420,turbo:60,realistic:1000};
 var RM=matchMedia('(prefers-reduced-motion: reduce)');
 var G=null,human=null,me=0,speed='normal',pending=null,stream=null,camEl=null,camBusy=false,camGen=0,tiles={},moods={},logs=[],uid=0,reactUntil=0;
 function el(tag,cls,html){var d=document.createElement(tag);if(cls)d.className=cls;if(html!=null)d.innerHTML=html;return d;}
@@ -977,10 +979,37 @@ var humanCtl={
  wash:async function(g,p){return pick({title:'Ball Washer',note:'Discard up to 3 cards and draw the same number.',items:p.hand.map(function(c){return {v:c.id,card:c,label:label(c)};}),multi:true,max:3,ok:'Wash',check:function(ids){return {ok:true,text:ids.length+' chosen'};}});},
  peek:async function(g,p,q){await pick({title:NAMES[q.i]+"'s hand",items:q.hand.map(function(c){return {v:1,card:c,label:label(c)};}),cancel:'Done'});}
 };
+/* Realistic speed: cosmetic, human-like pauses for computer players only. Timing uses Math.random,
+   never the game's seeded rand, so the decisions and the deck order are the same as at any speed. */
+var THINKS=[],thinkKey=null;
+function between(a,b){return a+Math.random()*(b-a);}
+function think(ms){return new Promise(function(res,rej){var h={rej:rej};h.t=setTimeout(function(){THINKS.splice(THINKS.indexOf(h),1);res();},ms);THINKS.push(h);});}
+/* stopping a game (new game, hosting again, leaving) rejects every pending pause with ABORT, which the runner already ignores */
+function cancelThinks(){THINKS.splice(0).forEach(function(h){clearTimeout(h.t);h.rej(E.ABORT);});}
+/* the card being considered lifts a little from the face-down fan; its face is never shown */
+async function considering(p,ms){
+ var fan=tiles[p.i]&&tiles[p.i].fan,backs=fan?fan.querySelectorAll('.g-back'):[],b=backs.length?backs[Math.floor(Math.random()*backs.length)]:null;
+ if(b)b.classList.add('g-lift');
+ try{await think(ms);}finally{if(b)b.classList.remove('g-lift');}
+}
 var aiCtl={
- move:async function(g,p){status(NAMES[p.i]+' is thinking...');await sleep(SPEEDS[speed]*.7);return E.AI.move(g,p);},
- block:async function(g,p,q){await sleep(SPEEDS[speed]*.6);return E.AI.block(g,p,q);},
- pay:async function(g,p,due,o){await sleep(SPEEDS[speed]*.5);return E.AI.pay(g,p,due,o);},
+ move:async function(g,p){
+  if(speed!=='realistic'){status(NAMES[p.i]+' is thinking...');await sleep(SPEEDS[speed]*.7);return E.AI.move(g,p);}
+  var turnKey=g.turns+':'+p.i;
+  if(thinkKey!==turnKey){thinkKey=turnKey;status(NAMES[p.i]+' is thinking...');await think(between(2000,5000));}
+  status(NAMES[p.i]+' is thinking...');
+  await considering(p,Math.random()<.12?between(5000,8000):between(1500,4500));
+  var m=E.AI.move(g,p);
+  if(!m||m.type==='end'){status(NAMES[p.i]+' is ending the turn.');await think(between(800,1500));}
+  return m;},
+ block:async function(g,p,q){
+  if(speed==='realistic'){status(NAMES[p.i]+' is thinking...');await think(between(1500,4000));}
+  else await sleep(SPEEDS[speed]*.6);
+  return E.AI.block(g,p,q);},
+ pay:async function(g,p,due,o){
+  if(speed==='realistic'){status(NAMES[p.i]+' is thinking...');await think(between(1500,4000));}
+  else await sleep(SPEEDS[speed]*.5);
+  return E.AI.pay(g,p,due,o);},
  discard:async function(g,p,n){return E.AI.discard(g,p,n);},
  wash:async function(g,p){return E.AI.wash(g,p);},
  peek:async function(){}
@@ -1038,7 +1067,7 @@ function onEvent(g,type,d){
  }
 }
 var bt;function banner(t){var b=$('#g-banner');b.textContent=t;b.hidden=false;b.classList.remove('boing');void b.offsetWidth;b.classList.add('boing');clearTimeout(bt);bt=setTimeout(function(){b.hidden=true;},Math.max(600,SPEEDS[speed]*1.3));}
-var K={slow:1.6,normal:1,fast:.45,turbo:.12,zero:0};
+var K={slow:1.6,normal:1,fast:.45,turbo:.12,realistic:1,zero:0};
 function box(e){if(!e)return null;var r=e.getBoundingClientRect();return r.width||r.height?r:null;}
 function fanRect(p){var t=tiles[p];return t&&(box(t.fan)||box($('#g-hand'))||box(t.root));}
 function handRect(p,card){if(dropSrc&&card&&dropSrc.id===card.id){var r=dropSrc.r;dropSrc=null;return r;}return (p===human&&card&&box($('#g-hand [data-id="'+card.id+'"]')))||fanRect(p);}
@@ -1352,7 +1381,7 @@ function showWin(p){
 }
 
 /* ---------- starting ---------- */
-function stopGame(){cancelDrag();dropSrc=null;[].forEach.call(document.querySelectorAll('.g-billfly,.g-float'),function(x){x.remove();});if(G)G.dead=true;PDStage.clear();var r=pending||moveResolve;pending=null;moveResolve=null;closeModal();if(r)r(null);moods={};$('#g-banner').hidden=true;}
+function stopGame(){cancelDrag();cancelThinks();dropSrc=null;[].forEach.call(document.querySelectorAll('.g-billfly,.g-float'),function(x){x.remove();});if(G)G.dead=true;PDStage.clear();var r=pending||moveResolve;pending=null;moveResolve=null;closeModal();if(r)r(null);moods={};$('#g-banner').hidden=true;}
 function start(seat,watch){
  stopGame();me=seat;human=watch?null:seat;logs=[];
  if(watch&&stream)camOff();
@@ -1492,7 +1521,7 @@ function netmsg(text,label,fn){
 }
 function formError(t){var f=$('#g-onerr');if(f)f.textContent=t;else netmsg(t);}
 function leave(){
- var host=O&&O.role==='host';if(host)O.members.forEach(function(m){send(m.conn,{t:'closed'});});
+ cancelThinks();var host=O&&O.role==='host';if(host)O.members.forEach(function(m){send(m.conn,{t:'closed'});});
  forget();clearHash();setTimeout(function(){if(O&&O.peer)try{O.peer.destroy();}catch(e){}stopLocal();location.reload();},host?400:0);
 }
 
