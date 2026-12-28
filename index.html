@@ -340,13 +340,15 @@ body.g-online #g-new,body.g-online #g-watch2,body.g-online:not(.g-hosting) #g-sp
 .g-small{font-size:12px!important;opacity:.75}
 #g-modal{z-index:75}
 #g-onerr .g-netbtn{display:inline-block;margin:6px 4px 0;min-height:38px}
+#g-bar a.g-sms{flex:none;min-height:30px;font-size:11px;padding:0 8px;box-sizing:border-box}
+.g-sms-big{min-height:48px;font-size:16px}
 
 </style></head><body>
 <div id="g-app">
  <div id="g-bar">
   <button type="button" id="g-new">New game</button><button type="button" id="g-watch2">Watch a simulated game</button>
   <select id="g-speed" aria-label="Computer speed"><option value="slow">Slow</option><option value="normal" selected>Normal</option><option value="fast">Fast</option><option value="turbo">Turbo</option></select>
-  <button type="button" id="g-logbtn">Move log</button><button type="button" id="g-how">How to play</button><button type="button" id="g-react">React</button><button type="button" id="g-cam">Camera on</button><button type="button" id="g-mic" class="g-on-only">Mic on</button><button type="button" id="g-notifybtn" class="g-host-only">Notify family</button><button type="button" id="g-lobbybtn" class="g-host-only">Back to room</button><button type="button" id="g-leave" class="g-on-only">Leave</button>
+  <button type="button" id="g-logbtn">Move log</button><button type="button" id="g-how">How to play</button><button type="button" id="g-react">React</button><button type="button" id="g-cam">Camera on</button><button type="button" id="g-mic" class="g-on-only">Mic on</button><button type="button" id="g-notifybtn" class="g-host-only">Notify family</button><a id="g-textbtn" class="g-sms g-host-only" href="sms:">Text the invite</a><button type="button" id="g-lobbybtn" class="g-host-only">Back to room</button><button type="button" id="g-leave" class="g-on-only">Leave</button>
   <div class="sndbar"><button id="btnMusic" type="button"></button><button id="btnFx" type="button"></button></div>
  </div>
  <div id="g-net" role="status" hidden></div>
@@ -360,7 +362,7 @@ body.g-online #g-new,body.g-online #g-watch2,body.g-online:not(.g-hosting) #g-sp
  <div id="g-hand" aria-label="Your hand"></div>
 </div>
 <div id="g-banner" hidden></div>
-<div class="g-over" id="g-start"><div class="g-box"><svg class="logo " viewBox="0 0 360 136" role="img" aria-label="Perronepoly Deal, Sandhills Edition"><path id="garc" d="M14 74Q180 22 346 74" fill="none"/><text font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="52" fill="#fff6df" stroke="#173f2c" stroke-width="7" paint-order="stroke" stroke-linejoin="round"><textPath href="#garc" startOffset="50%" text-anchor="middle">Perronepoly</textPath></text><path d="M112 70h140l-16 17 16 17H112z" fill="#f2b632" stroke="#173f2c" stroke-width="3"/><path d="M110 62v49" stroke="#173f2c" stroke-width="5" stroke-linecap="round"/><text x="176" y="98" font-family="Georgia,serif" font-weight="700" font-size="30" letter-spacing="5" text-anchor="middle" fill="#173f2c">DEAL</text><circle cx="274" cy="87" r="11" fill="#fff" stroke="#173f2c" stroke-width="3"/><g fill="#9aa"><circle cx="271" cy="84" r="1.4"/><circle cx="277" cy="86" r="1.4"/><circle cx="273" cy="91" r="1.4"/></g><text x="180" y="129" font-size="12" font-weight="700" letter-spacing="5" text-anchor="middle" fill="#8a4c17" font-family="Segoe UI,sans-serif">SANDHILLS EDITION</text></svg><div class="g-row"><button type="button" class="go g-big-btn" id="g-family">Play with family</button></div><p class="g-note">A private, passcode-locked room with video.</p><h4>Practice vs computer</h4><p class="g-note">Who are you?</p><div id="g-pick"></div>
+<div class="g-over" id="g-start"><div class="g-box"><svg class="logo " viewBox="0 0 360 136" role="img" aria-label="Perronepoly Deal, Sandhills Edition"><path id="garc" d="M14 74Q180 22 346 74" fill="none"/><text font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="52" fill="#fff6df" stroke="#173f2c" stroke-width="7" paint-order="stroke" stroke-linejoin="round"><textPath href="#garc" startOffset="50%" text-anchor="middle">Perronepoly</textPath></text><path d="M112 70h140l-16 17 16 17H112z" fill="#f2b632" stroke="#173f2c" stroke-width="3"/><path d="M110 62v49" stroke="#173f2c" stroke-width="5" stroke-linecap="round"/><text x="176" y="98" font-family="Georgia,serif" font-weight="700" font-size="30" letter-spacing="5" text-anchor="middle" fill="#173f2c">DEAL</text><circle cx="274" cy="87" r="11" fill="#fff" stroke="#173f2c" stroke-width="3"/><g fill="#9aa"><circle cx="271" cy="84" r="1.4"/><circle cx="277" cy="86" r="1.4"/><circle cx="273" cy="91" r="1.4"/></g><text x="180" y="129" font-size="12" font-weight="700" letter-spacing="5" text-anchor="middle" fill="#8a4c17" font-family="Segoe UI,sans-serif">SANDHILLS EDITION</text></svg><div class="g-row"><button type="button" class="go g-big-btn" id="g-family">Play with family</button></div><p class="g-note">A private family room with video.</p><h4>Practice vs computer</h4><p class="g-note">Who are you?</p><div id="g-pick"></div>
  <div class="g-row"><label><input type="checkbox" id="g-twists"> Twist cards (optional)</label></div>
  <div class="g-row"><button type="button" class="go" id="g-go">Start practice game</button><button type="button" id="g-watch">Watch a simulated game</button><button type="button" id="g-how2">How to play</button></div></div></div>
 <div class="g-over" id="g-online" hidden><div class="g-box" id="g-onbox"></div></div>
@@ -1585,7 +1587,7 @@ function netNotice(){
  if(!O||O.role!=='host'||!O.game)return netmsg('');
  var off=O.members.filter(function(m){return !m.on&&!O.ai[m.face]&&seatOf(m.face)>=0;})[0];
  if(!off)return netmsg('');
- netmsg(FACES[off.face]+' is disconnected. The game waits for them.','Let the computer play for '+FACES[off.face],function(){takeOver(off.face);});
+ netmsg(FACES[off.face]+' is disconnected. The game waits for them.',[['Let the computer play for '+FACES[off.face],function(){takeOver(off.face);}],['Send the invite again',function(){shareFallback(inviteUrl(O.keys));}]]);
 }
 function takeOver(face){
  O.ai[face]=true;
@@ -1636,6 +1638,7 @@ var HOSTCTL={
  peek:function(g,p,q){return ownerCtl(p).peek(g,p,q);}
 };
 function table(order,seat){
+ if(O.role==='host')textLink($('#g-textbtn'),inviteUrl(O.keys));
  NAMES=order.map(function(f){return FACES[f];});FACE=order.slice();me=seat;human=seat;O.order=order.slice();logs=[];
  $('#g-start').hidden=true;$('#g-online').hidden=true;
 }
@@ -1780,7 +1783,7 @@ document.addEventListener('visibilitychange',function(){
  playAll();if(O.local&&O.cam&&!O.local.getVideoTracks().some(function(t){return t.readyState==='live';})){O.cam=false;camSet(true);}
  retry();
 });
-addEventListener('pagehide',function(){if(O){try{O.peer.destroy();}catch(e){}stopLocal();}});
+addEventListener('pagehide',function(){if(O&&!(Date.now()-O.texted<5000)){try{O.peer.destroy();}catch(e){}stopLocal();}});
 addEventListener('pageshow',function(e){if(e.persisted&&O)location.reload();});
 
 /* ----- reactions ----- */
@@ -1938,11 +1941,15 @@ function copyText(t,done){
 }
 function linkField(url){var i=el('input','g-link');i.readOnly=true;i.value=url;i.onclick=function(){i.select();};return i;}
 function copyButton(url){var b=btn('g-copy','Copy link',function(){copyText(url,function(ok){b.textContent=ok?'Copied':'Press and hold the link to copy';});});return b;}
+/* opens the messaging app with the invite already written; iOS and Android spell the link differently */
+var IOS=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent),COMEBACK='After sending, come straight back to this game: nobody can join while it is in the background.';
+function smsUrl(url){return 'sms:'+(IOS?'&':'?')+'body='+encodeURIComponent('Join our Perronepoly Deal game: '+url);}
+function textLink(a,url){a.href=smsUrl(url);a.onclick=function(){if(O)O.texted=Date.now();netmsg(COMEBACK,[['OK',function(){netmsg('');}]]);};return a;}
 function shareFallback(url){
- var text='Join our Perronepoly Deal game: '+url,body=el('div');
+ var body=el('div');
  body.appendChild(el('p','g-note','Send this to the family group text. Then come back here and keep this page open.'));body.appendChild(linkField(url));
- var sms=el('a','g-sms','Text it');sms.href='sms:?&body='+encodeURIComponent(text);
- modal('Notify family',body,[copyButton(url),sms,btn('','Close',closeModal)]);
+ var sms=textLink(el('a','g-sms','Text the invite'),url);
+ modal('Notify family',body,[sms,copyButton(url),btn('','Close',closeModal)]);
 }
 function notifyFamily(){
  if(!O||O.role!=='host')return;var url=inviteUrl(O.keys);
@@ -2064,7 +2071,7 @@ function showLobby(){
  var b=onBox('lobby'),host=O.role==='host';
  b.appendChild(el('h3',null,'The room is open'));
  if(O.keys.code){var c=el('p','g-code',showCode(O.keys.code));c.id='g-code';b.appendChild(c);}
- if(host){var inv=el('div','g-row'),nb=btn('go g-big-btn','Notify family',notifyFamily);nb.id='g-notify';inv.appendChild(nb);inv.appendChild(linkField(inviteUrl(O.keys)));inv.appendChild(copyButton(inviteUrl(O.keys)));b.appendChild(inv);}
+ if(host){var inv=el('div','g-row'),nb=btn('go g-big-btn','Notify family',notifyFamily);nb.id='g-notify';var tx=textLink(el('a','g-sms g-sms-big','Text the invite'),inviteUrl(O.keys));tx.id='g-textlobby';inv.appendChild(nb);inv.appendChild(tx);inv.appendChild(copyButton(inviteUrl(O.keys)));inv.appendChild(linkField(inviteUrl(O.keys)));b.appendChild(inv);b.appendChild(el('p','g-note',COMEBACK));}
  var list=el('div','g-lobby');
  O.members.slice().sort(function(a,z){return a.face-z.face;}).forEach(function(m){
   var d=el('div','g-mate'),f=el('div','g-pic'),v=videoFor(m.face);d.dataset.face=m.face;
