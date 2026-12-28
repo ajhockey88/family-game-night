@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Perronepoly Deal</title><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Perronepoly"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#1c4431"><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Perronepoly Deal</title><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Perronepoly Deal"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#1c4431"><style>
 *{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",-apple-system,Roboto,Helvetica,Arial,sans-serif;background:#f3ead3;color:#1d241f;line-height:1.4}
 header{background:linear-gradient(#1f4d37,#2c6a46);color:#fbf5e4;padding:18px 12px;text-align:center;border-bottom:8px solid #f2b632}header .logo{display:block;width:min(380px,100%);margin:0 auto}header .logo>text:last-of-type{fill:#ffe3a1}header p{margin:6px 0 0}
 nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}nav a{color:#fbf5e4;border:1px solid #cdbb8a;border-radius:20px;padding:5px 12px;text-decoration:none;font-size:14px}
@@ -211,8 +211,6 @@ html,body{height:100%}body{padding:0;margin:0;background:#1c4431;color:#fff;over
 /* table: one screen, no page scrolling; hand and drop boxes always in view */
 html,body{overscroll-behavior:none}
 #g-app{height:100vh;height:100dvh;min-height:560px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#g-bar{flex:none;display:flex;gap:4px;align-items:center;justify-content:safe center;padding:4px 5px;overflow-x:auto;touch-action:pan-x}#g-bar button,#g-bar select{flex:none;font:700 12px "Segoe UI",-apple-system,sans-serif;margin:0;padding:6px 9px;border-radius:16px;min-height:34px}
-#g-bar .sndbar{position:static;flex:none;gap:4px}#g-bar .sndbar button{min-height:34px;box-shadow:none}
 #g-opps{flex:0 1 auto;min-height:0;overflow-y:auto;touch-action:pan-y;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:5px;padding:0 5px}
 .g-seat{background:#0003;border-radius:14px;padding:3px;display:flex;flex-direction:column;align-items:center;gap:3px;border:3px solid transparent;min-width:0;--cw:54px;--sh:19px;--fh:52px}
 #g-opps .g-seat{align-self:stretch}
@@ -308,23 +306,65 @@ html,body{overscroll-behavior:none}
  #g-app #g-mine .g-bankbox{flex-direction:row;align-items:center;gap:8px}#g-mine .g-bankbox .g-boxhead{flex-direction:column;align-items:flex-start;gap:0;min-width:52px}#g-mine .g-bankbox .g-stack{flex:1;--bw:56px;height:36px}#g-mine .g-total{font-size:24px}
  #g-mine .g-holder{width:60px}#g-mine .g-tile{width:60px;height:48px}#g-mine .g-badge{width:22px;height:22px}#g-mine .g-seat{grid-template-columns:60px minmax(0,1fr)}
 }
-@media (max-width:699px) and (max-height:760px){#g-mine{min-height:0;flex-basis:auto}.g-propbox .g-sets{min-height:96px;max-height:104px}#g-mine .g-tile{height:44px}#g-mine .g-stack{--bw:48px!important;height:32px!important}#g-mine .g-total{font-size:21px}#g-mine .g-seat{--fh:40px;--sh:16px}#g-bar{padding:2px 5px}#g-center{margin-top:6px}}
+@media (max-width:699px) and (max-height:760px){#g-mine{min-height:0;flex-basis:auto}.g-propbox .g-sets{min-height:96px;max-height:104px}#g-mine .g-tile{height:44px}#g-mine .g-stack{--bw:48px!important;height:32px!important}#g-mine .g-total{font-size:21px}#g-mine .g-seat{--fh:40px;--sh:16px}#g-center{margin-top:6px}}
 @media (min-width:700px){#g-mine{flex:0 0 auto;min-height:0}#g-mine .g-seat{grid-template-rows:auto}.g-propbox .g-sets{min-height:132px;max-height:max(140px,28vh)}#g-status{font-size:13px}}
 .g-strip{font-size:7.2px;letter-spacing:-.2px;padding:0}
 @media (max-width:699px){.g-seat{--cw:55px}#g-mine .g-seat{--cw:58px;--sh:18px}}
 @media (max-width:699px) and (max-height:760px){#g-mine .g-seat{--sh:17px}}
-@media (max-width:699px) and (min-height:760px){#g-bar{flex-wrap:wrap;overflow:visible}}
 @media (min-width:700px){.g-strip{font-size:8.5px;letter-spacing:-.1px}}
 @media (max-width:699px){.g-seat{--cw:53px}#g-mine .g-seat{--cw:58px}}
-@media (max-width:699px) and (min-height:760px){#g-bar{gap:3px}#g-bar button,#g-bar select,#g-bar .sndbar button{font-size:11px;padding:3px 7px;min-height:30px}#g-bar .sndbar{gap:3px}}
-/* fixed widths: the first tap changes the music label, which must not shift the other buttons */
-#g-bar .sndbar #btnMusic{width:140px;white-space:nowrap;padding-left:2px;padding-right:2px}#g-bar .sndbar #btnFx{width:104px;white-space:nowrap;padding-left:2px;padding-right:2px}
 /* a computer player considering a face-down card (Realistic speed) */
 .g-fan .g-back.g-lift{translate:0 -10px;transition:translate .3s ease;z-index:6}
 
+/* top bar: only what is needed during play */
+#g-bar{flex:none;display:flex;gap:6px;align-items:center;padding:4px 6px;min-width:0}
+#g-barturn{flex:1;min-width:0;margin:0;text-align:left;line-height:1.2;font-family:"Segoe UI",-apple-system,sans-serif}
+#g-barturn b,#g-barturn span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#g-barturn b{font-size:17px}#g-barturn span{font-size:12px;opacity:.85}#g-barturn.g-mine b{color:#ffd54a}
+#g-bar button{flex:none;margin:0;min-width:44px;min-height:44px;padding:4px 14px;border-radius:22px;font:700 14px "Segoe UI",-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+#g-bar button::before{content:attr(data-icon);font-size:18px;line-height:1}
+body:not(.g-online) #g-bar .g-on-only{display:none}
+#g-menubtn{background:#f2b632;color:#1d241f}
+@media (max-width:699px){
+ #g-bar{gap:4px;padding:3px 5px}
+ #g-bar button{flex-direction:column;gap:1px;min-width:54px;padding:3px 4px;border-radius:12px;font-size:10.5px}#g-bar button::before{font-size:16px}
+ #g-barturn b{font-size:14px}#g-barturn span{font-size:11px}
+}
+/* the menu: a side sheet on iPad, a bottom sheet on a phone. Above card flights; a question from the game closes it. */
+#g-menuwrap{position:fixed;inset:0;z-index:9100;background:#0008;display:flex;justify-content:flex-end;align-items:stretch}
+#g-menu{box-sizing:border-box;width:min(440px,100%);overflow-y:auto;overscroll-behavior:contain;background:#f3ead3;color:#1d241f;border-left:4px solid #f2b632;padding:0 calc(14px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) 14px;font-family:"Segoe UI",-apple-system,sans-serif;text-align:left}
+.g-mhead{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;background:#f3ead3;padding:calc(8px + env(safe-area-inset-top)) 0 6px}
+.g-mhead h3{margin:0;font:700 22px Georgia,serif}
+#g-menuclose{margin:0;min-height:44px;padding:0 16px;border-radius:22px;font:700 14px "Segoe UI",-apple-system,sans-serif}#g-menuclose::before{content:attr(data-icon);margin-right:6px}
+#g-menu section{margin:8px 0 0;padding:0}#g-menu h4{margin:0 0 5px;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#1f4d37}
+.g-mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.g-wide{grid-column:1/-1}
+#g-menu .sndbar{display:contents}
+#g-menu .g-mi{box-sizing:border-box;position:static;display:flex;align-items:center;justify-content:flex-start;gap:8px;width:100%;min-width:0;min-height:48px;margin:0;padding:4px 10px;border:2px solid #1f4d37;border-radius:14px;background:#fffaec;color:#1d241f;box-shadow:none;font:700 14px/1.2 "Segoe UI",-apple-system,sans-serif;text-align:left;text-decoration:none;cursor:pointer}
+#g-menu .g-mi::before{content:attr(data-icon);flex:none;width:22px;text-align:center;font-size:18px}
+#g-menu .sndbar button[aria-pressed=false]{background:#d8d2c0}
+.g-mspeed label{flex:1;min-width:0}.g-mspeed b,.g-mspeed small{display:block}.g-mspeed small{font-weight:400;font-size:12px}
+#g-menu select{flex:none;max-width:55%;margin:0;min-height:44px;padding:0 6px;border-radius:10px;border:2px solid #1f4d37;background:#fff;color:#1d241f;font:600 16px "Segoe UI",-apple-system,sans-serif}
+#g-mtwist{margin:0 6px 0 auto;width:24px;height:24px}
+#g-menu .g-leave{margin-top:18px;border-top:2px solid #1f4d3755;padding-top:10px}#g-menu #g-leave{border-color:#a8322d;color:#a8322d}
+#g-menu :focus-visible,#g-bar :focus-visible{outline:4px solid #1b6fd1;outline-offset:1px}
+@media (max-width:699px){
+ #g-menuwrap{align-items:flex-end}
+ #g-menu{width:100%;max-height:calc(100% - 36px);border-left:0;border-top:4px solid #f2b632;border-radius:18px 18px 0 0;padding-left:10px;padding-right:10px}
+ .g-mhead{padding-top:8px}
+}
+/* Create Home Screen App */
+body.g-standalone .g-installbtn,body.g-standalone .g-installrow{display:none!important}
+#g-install{background:#1f4d37;color:#fff;border:3px solid #f2b632}
+.g-over{padding:calc(10px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
+.g-over>.g-box{max-height:100%;box-sizing:border-box}
+.g-steps{list-style:none;margin:8px 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:left}
+.g-steps li{background:#fffaec;border:2px solid #1f4d37;border-radius:14px;padding:8px;font:600 14px/1.35 "Segoe UI",-apple-system,sans-serif}
+.g-steps svg{display:block;width:100%;height:auto;max-height:130px;margin-bottom:6px}
+.g-steps b.n{display:inline-block;min-width:22px;border-radius:11px;background:#1f4d37;color:#fff;text-align:center;margin-right:5px}
+@media (max-width:420px){.g-steps{grid-template-columns:1fr}.g-steps svg{max-height:110px}}
+
 /* online room screens and controls */
 body:not(.g-online) .g-on-only,body:not(.g-hosting) .g-host-only{display:none!important}
-body.g-online #g-new,body.g-online #g-watch2,body.g-online:not(.g-hosting) #g-speed{display:none!important}
+body.g-online #g-new,body.g-online #g-watch2,body.g-online:not(.g-hosting) .g-mspeed,body.g-online:not(.g-hosting) .g-mtwists{display:none!important}
 #g-net{flex:none;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:0 5px 4px;padding:4px 8px;border-radius:10px;background:#ffd54a;color:#1d241f;font:700 12px/1.3 "Segoe UI",-apple-system,sans-serif;text-align:center}
 #g-net button{margin:0;min-height:30px;font-size:12px;padding:4px 10px}
 .g-big-btn{font-size:18px!important;min-height:48px!important;width:100%}
@@ -342,7 +382,6 @@ body.g-online #g-new,body.g-online #g-watch2,body.g-online:not(.g-hosting) #g-sp
 .g-small{font-size:12px!important;opacity:.75}
 #g-modal{z-index:75}
 #g-onerr .g-netbtn{display:inline-block;margin:6px 4px 0;min-height:38px}
-#g-bar a.g-sms{flex:none;min-height:30px;font-size:11px;padding:0 8px;box-sizing:border-box}
 .g-sms-big{min-height:48px;font-size:16px}
 
 /* undo sits beside End turn */
@@ -362,13 +401,11 @@ body.g-online #g-new,body.g-online #g-watch2,body.g-online:not(.g-hosting) #g-sp
 #g-confetti i{position:absolute;top:-20px;width:10px;height:15px;border-radius:2px;animation:gfall linear both}
 @keyframes gfall{to{transform:translate(var(--dx),calc(100dvh + 40px)) rotate(var(--r))}}
 @media (max-width:699px){.g-cups{grid-template-columns:repeat(2,minmax(0,1fr))}.g-winrow .g-winface{width:140px;height:150px}.g-cup{width:92px}}
-/* the bar has no room for this on a phone; it is on the home, room and win screens */
-@media not all and (min-width:700px) and (min-height:600px){#g-trophybtn{display:none}}
 
 /* ===== iPad and other big screens: everyone sits around the table ===== */
 @media (min-width:700px) and (min-height:600px){
  #g-app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto auto;grid-template-areas:"bar bar bar" "net net net" "left top right" "left center right" "mine mine mine" "hand hand hand";column-gap:8px;min-height:600px}
- #g-bar{grid-area:bar;flex-wrap:wrap;overflow:visible}#g-net{grid-area:net}#g-opps{display:contents}
+ #g-bar{grid-area:bar}#g-net{grid-area:net}#g-opps{display:contents}
  #g-app #g-opps .g-seat{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;margin:0;padding:6px;--cw:66px;--sh:19px;--fh:52px}
  /* side seats: the card backs sit over the foot of the tile, leaving room for property and bank */
  #g-app #g-opps [data-pos=left] .g-fan,#g-app #g-opps [data-pos=right] .g-fan{margin-top:-30px}
@@ -431,10 +468,9 @@ body.g-online #g-new,body.g-online #g-watch2,body.g-online:not(.g-hosting) #g-sp
 </style></head><body>
 <div id="g-app">
  <div id="g-bar">
-  <button type="button" id="g-new">New game</button><button type="button" id="g-watch2">Watch a simulated game</button>
-  <select id="g-speed" aria-label="Computer speed"><option value="slow">Slow</option><option value="normal" selected>Normal</option><option value="fast">Fast</option><option value="turbo">Turbo</option><option value="realistic">Realistic</option></select>
-  <button type="button" id="g-logbtn">Move log</button><button type="button" id="g-trophybtn">Trophies</button><button type="button" id="g-how">How to play</button><button type="button" id="g-react">React</button><button type="button" id="g-cam">Camera on</button><button type="button" id="g-mic" class="g-on-only">Mic on</button><button type="button" id="g-notifybtn" class="g-host-only">Notify family</button><a id="g-textbtn" class="g-sms g-host-only" href="sms:">Text the invite</a><button type="button" id="g-lobbybtn" class="g-host-only">Back to room</button><button type="button" id="g-leave" class="g-on-only">Leave</button>
-  <div class="sndbar"><button id="btnMusic" type="button"></button><button id="btnFx" type="button"></button></div>
+  <p id="g-barturn"><b>Pick a player</b><span></span></p>
+  <button type="button" id="g-react" data-icon="😀">React</button><button type="button" id="g-cam" data-icon="📷">Camera on</button><button type="button" id="g-mic" class="g-on-only" data-icon="🎤">Mic on</button>
+  <button type="button" id="g-menubtn" data-icon="☰" aria-haspopup="dialog" aria-expanded="false" aria-controls="g-menu">Menu</button>
  </div>
  <div id="g-net" role="status" hidden></div>
  <div id="g-opps"></div>
@@ -447,7 +483,34 @@ body.g-online #g-new,body.g-online #g-watch2,body.g-online:not(.g-hosting) #g-sp
  <div id="g-hand" aria-label="Your hand"></div>
 </div>
 <div id="g-banner" hidden></div>
-<div class="g-over" id="g-start"><div class="g-box"><svg class="logo " viewBox="0 0 360 136" role="img" aria-label="Perronepoly Deal, Sandhills Edition"><path id="garc" d="M14 74Q180 22 346 74" fill="none"/><text font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="52" fill="#fff6df" stroke="#173f2c" stroke-width="7" paint-order="stroke" stroke-linejoin="round"><textPath href="#garc" startOffset="50%" text-anchor="middle">Perronepoly</textPath></text><path d="M112 70h140l-16 17 16 17H112z" fill="#f2b632" stroke="#173f2c" stroke-width="3"/><path d="M110 62v49" stroke="#173f2c" stroke-width="5" stroke-linecap="round"/><text x="176" y="98" font-family="Georgia,serif" font-weight="700" font-size="30" letter-spacing="5" text-anchor="middle" fill="#173f2c">DEAL</text><circle cx="274" cy="87" r="11" fill="#fff" stroke="#173f2c" stroke-width="3"/><g fill="#9aa"><circle cx="271" cy="84" r="1.4"/><circle cx="277" cy="86" r="1.4"/><circle cx="273" cy="91" r="1.4"/></g><text x="180" y="129" font-size="12" font-weight="700" letter-spacing="5" text-anchor="middle" fill="#8a4c17" font-family="Segoe UI,sans-serif">SANDHILLS EDITION</text></svg><div class="g-row"><button type="button" class="go g-big-btn" id="g-family">Play with family</button></div><p class="g-note">A private family room with video.</p><h4>Practice vs computer</h4><p class="g-note">Who are you?</p><div id="g-pick"></div>
+<div id="g-menuwrap" hidden><div id="g-menu" role="dialog" aria-modal="true" aria-labelledby="g-menutitle">
+ <div class="g-mhead"><h3 id="g-menutitle">Menu</h3><button type="button" id="g-menuclose" data-icon="✕">Close</button></div>
+ <section aria-labelledby="g-mh1"><h4 id="g-mh1">Game</h4><div class="g-mgrid">
+  <button type="button" id="g-new" class="g-mi" data-icon="🆕">New game</button>
+  <button type="button" id="g-watch2" class="g-mi" data-icon="👀">Watch a simulated game</button>
+  <button type="button" id="g-lobbybtn" class="g-mi g-host-only g-wide" data-icon="🔄">New game (back to room)</button>
+  <div class="g-mi g-wide g-mspeed" data-icon="⏩"><label for="g-speed"><b>Game speed</b><small id="g-speedhelp">How fast computer players move</small></label><select id="g-speed" aria-describedby="g-speedhelp" data-keep><option value="slow">Slow</option><option value="normal" selected>Normal</option><option value="fast">Fast</option><option value="turbo">Turbo (fastest)</option><option value="realistic">Realistic (like people)</option></select></div>
+  <label class="g-mi g-wide g-mtwists" data-icon="🌀">Twist cards (next game) <input type="checkbox" id="g-mtwist" data-keep></label>
+  <button type="button" id="g-how" class="g-mi" data-icon="❓">How to play</button>
+  <button type="button" id="g-cardkey" class="g-mi" data-icon="🃏">Card key</button>
+  <button type="button" id="g-logbtn" class="g-mi" data-icon="📜">Move log</button>
+  <button type="button" id="g-trophybtn" class="g-mi" data-icon="🏆">Trophy case</button>
+  <button type="button" id="g-install2" class="g-mi g-wide g-installbtn" data-icon="📲">Create Home Screen App</button>
+ </div></section>
+ <section class="g-host-only" aria-labelledby="g-mh2"><h4 id="g-mh2">Family</h4><div class="g-mgrid">
+  <a id="g-textbtn" class="g-mi g-sms" href="sms:" data-icon="💬">Text the invite</a>
+  <button type="button" id="g-copybtn" class="g-mi" data-icon="🔗" data-keep>Copy link</button>
+  <button type="button" id="g-notifybtn" class="g-mi g-wide" data-icon="🔔">Notify family</button>
+ </div></section>
+ <section aria-labelledby="g-mh3"><h4 id="g-mh3">Sound and video</h4><div class="g-mgrid">
+  <div class="sndbar"><button id="btnMusic" type="button" class="g-mi" data-icon="🎵" data-keep></button><button id="btnFx" type="button" class="g-mi" data-icon="🔊" data-keep></button></div>
+  <button type="button" id="g-mcam" class="g-mi" data-icon="📷" data-keep>Camera on</button>
+  <button type="button" id="g-mmic" class="g-mi g-on-only" data-icon="🎤" data-keep>Mic on</button>
+ </div></section>
+ <section class="g-leave g-on-only" aria-labelledby="g-mh4"><h4 id="g-mh4">Leave</h4><div class="g-mgrid"><button type="button" id="g-leave" class="g-mi g-wide" data-icon="🚪">Leave the room</button></div></section>
+</div></div>
+<div class="g-over" id="g-installbox" hidden style="z-index:80"><div class="g-box" role="dialog" aria-labelledby="g-insttitle"><h3 id="g-insttitle">Create Home Screen App</h3><div id="g-instbody"></div><div class="g-row"><button type="button" data-close>Close</button></div></div></div>
+<div class="g-over" id="g-start"><div class="g-box"><svg class="logo " viewBox="0 0 360 136" role="img" aria-label="Perronepoly Deal, Sandhills Edition"><path id="garc" d="M14 74Q180 22 346 74" fill="none"/><text font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="52" fill="#fff6df" stroke="#173f2c" stroke-width="7" paint-order="stroke" stroke-linejoin="round"><textPath href="#garc" startOffset="50%" text-anchor="middle">Perronepoly</textPath></text><path d="M112 70h140l-16 17 16 17H112z" fill="#f2b632" stroke="#173f2c" stroke-width="3"/><path d="M110 62v49" stroke="#173f2c" stroke-width="5" stroke-linecap="round"/><text x="176" y="98" font-family="Georgia,serif" font-weight="700" font-size="30" letter-spacing="5" text-anchor="middle" fill="#173f2c">DEAL</text><circle cx="274" cy="87" r="11" fill="#fff" stroke="#173f2c" stroke-width="3"/><g fill="#9aa"><circle cx="271" cy="84" r="1.4"/><circle cx="277" cy="86" r="1.4"/><circle cx="273" cy="91" r="1.4"/></g><text x="180" y="129" font-size="12" font-weight="700" letter-spacing="5" text-anchor="middle" fill="#8a4c17" font-family="Segoe UI,sans-serif">SANDHILLS EDITION</text></svg><div class="g-row"><button type="button" class="go g-big-btn" id="g-family">Play with family</button></div><p class="g-note">A private family room with video.</p><div class="g-row g-installrow"><button type="button" id="g-install" class="g-big-btn g-installbtn">📲 Create Home Screen App</button></div><h4>Practice vs computer</h4><p class="g-note">Who are you?</p><div id="g-pick"></div>
  <div class="g-row"><label><input type="checkbox" id="g-twists"> Twist cards (optional)</label></div>
  <div class="g-row"><button type="button" class="go" id="g-go">Start practice game</button><button type="button" id="g-watch">Watch a simulated game</button><button type="button" id="g-how2">How to play</button><button type="button" id="g-trophystart">Trophy case</button></div></div></div>
 <div class="g-over" id="g-online" hidden><div class="g-box" id="g-onbox"></div></div>
@@ -1048,7 +1111,7 @@ function modal(title,body,buttons,cls){
 /* one chooser for every decision: items [{v,label,card,color,av}] */
 function pick(o){
  return new Promise(function(resolve){
-  pending=resolve;var chosen=[],body=el('div'),list=el('div','g-list'),info=el('p','g-info');
+  closeMenu(false);pending=resolve;var chosen=[],body=el('div'),list=el('div','g-list'),info=el('p','g-info');
   function finish(v){pending=null;closeModal();resolve(v);}
   if(o.note)body.appendChild(el('p','g-note',o.note));body.appendChild(list);body.appendChild(info);
   var ok=btn('go',o.ok||'Confirm',function(){finish(chosen.slice());});
@@ -1311,7 +1374,9 @@ function render(){
  $('#g-deck').textContent=G.draw.length;
  var top=$('#g-disc');top.textContent='';if(G.discard.length)top.appendChild(thumb(G.discard[G.discard.length-1],.23));else top.textContent='Discard';
  var myTurn=human!==null&&G.turn===human&&G.winner===null;
- $('#g-turn').textContent=G.winner!==null?'Game over':(myTurn?'Your turn':NAMES[G.turn]+"'s turn")+' \u00b7 '+Math.max(0,G.max-G.plays)+(G.max-G.plays===1?' play left':' plays left')+(G.rain!==null?' \u00b7 Rain Delay':'');
+ var whose=G.winner!==null?'Game over':myTurn?'Your turn':NAMES[G.turn]+"'s turn",left=G.winner!==null?'':Math.max(0,G.max-G.plays)+(G.max-G.plays===1?' play left':' plays left')+(G.rain!==null?' \u00b7 Rain Delay':'');
+ $('#g-turn').textContent=whose+(left?' \u00b7 '+left:'');
+ $('#g-barturn b').textContent=whose;$('#g-barturn span').textContent=left;$('#g-barturn').classList.toggle('g-mine',myTurn);
  $('#g-end').hidden=!(myTurn&&moveResolve);$('#g-undo').hidden=!(myTurn&&moveResolve&&G.undo>0);
  var hand=$('#g-hand'),sx=hand.scrollLeft;hand.textContent='';hand.hidden=human===null;
  if(human!==null){G.P[human].hand.forEach(function(c){
@@ -1499,13 +1564,14 @@ function confetti(){
 }
 function noConfetti(){var c=$('#g-confetti');if(c)c.remove();}
 function showWin(p){
- var b=el('div','g-win'),row=el('div','g-winrow'),f=el('div','g-winface');f.appendChild(avatar(p,'cheer'));row.appendChild(f);row.appendChild(el('div','g-cup',CUP));b.appendChild(row);b.appendChild(el('p',null,E.completeColors(G.P[p]).map(function(c){return E.C[c].n;}).join(', ')));
+ closeMenu(false);
+ var b=el('div','g-win'),row=el('div','g-winrow'),f=el('div','g-winface');f.appendChild(avatar(p,'cheer'));row.appendChild(f);row.appendChild(el('div','g-cup',CUP));b.appendChild(row);b.appendChild(el('p',null,E.completeColors(G.P[p]).map(function(c){return E.C[c].n;}).join(', ')));b.appendChild(el('p','g-note g-trophynote','Trophy case: only online family games where every player is a real person count. Games with computer players don\u2019t count.'));
  var bs=[btn('go','New game',showStart),btn('','Look at the table',closeModal)];if(net)bs.push(btn('','Trophy case',showTrophies));
  modal((p===human?'You win!':NAMES[p]+' wins!'),b,bs,'g-winbox');sfx('victory');confetti();
 }
 
 /* ---------- starting ---------- */
-function stopGame(){noConfetti();cancelDrag();cancelThinks();dropSrc=null;[].forEach.call(document.querySelectorAll('.g-billfly,.g-float'),function(x){x.remove();});if(G)G.dead=true;PDStage.clear();var r=pending||moveResolve;pending=null;moveResolve=null;closeModal();if(r)r(null);moods={};$('#g-banner').hidden=true;}
+function stopGame(){closeMenu(false);noConfetti();cancelDrag();cancelThinks();dropSrc=null;[].forEach.call(document.querySelectorAll('.g-billfly,.g-float'),function(x){x.remove();});if(G)G.dead=true;PDStage.clear();var r=pending||moveResolve;pending=null;moveResolve=null;closeModal();if(r)r(null);moods={};$('#g-banner').hidden=true;}
 function start(seat,watch){
  stopGame();me=seat;human=watch?null:seat;logs=[];
  if(watch&&stream)camOff();
@@ -1550,6 +1616,55 @@ function camToggle(){
 }
 addEventListener('pagehide',function(){if(stream||camBusy)camOff();});
 
+/* ---------- menu ---------- */
+function menuOpen(){return !$('#g-menuwrap').hidden;}
+function openMenu(){
+ /* never cover, or replace, a question the game is waiting on */
+ if(pending&&!$('#g-modal').hidden)return;
+ cancelDrag();menuSync();$('#g-menuwrap').hidden=false;$('#g-menubtn').setAttribute('aria-expanded','true');$('#g-menu').scrollTop=0;$('#g-menuclose').focus();
+}
+function closeMenu(refocus){
+ var w=$('#g-menuwrap');if(!w||w.hidden)return;w.hidden=true;$('#g-menubtn').setAttribute('aria-expanded','false');if(refocus)$('#g-menubtn').focus();
+}
+function menuSync(){
+ $('#g-mcam').textContent=$('#g-cam').textContent;$('#g-mmic').textContent=$('#g-mic').textContent;$('#g-copybtn').textContent='Copy link';
+ $('#g-mtwist').checked=O&&O.role==='host'?O.tw:$('#g-twists').checked;
+}
+function openHelp(key){
+ var h=$('#g-help'),box=h.querySelector('.g-box');h.hidden=false;box.scrollTop=0;
+ if(key){var k=h.querySelector('.ty-key');box.scrollTop=k.getBoundingClientRect().top-box.getBoundingClientRect().top;}
+}
+$('#g-menubtn').onclick=openMenu;
+$('#g-menuclose').onclick=function(){closeMenu(true);};
+$('#g-menuwrap').onclick=function(e){if(e.target===this)closeMenu(true);};
+/* every item closes the menu, except switches you may want to flip more than once */
+$('#g-menu').addEventListener('click',function(e){
+ var it=e.target.closest('button,a');if(!it||it.id==='g-menuclose'||it.hasAttribute('data-keep')||!menuOpen())return;
+ closeMenu(true);
+ var f=[].filter.call(document.querySelectorAll('#g-help [data-close],#g-logbox [data-close],#g-installbox [data-close],#g-modal button'),function(x){return x.getClientRects().length;})[0];
+ if(f)f.focus({preventScroll:true});
+});
+$('#g-mcam').onclick=function(){$('#g-cam').click();};
+$('#g-mmic').onclick=function(){$('#g-mic').click();};
+new MutationObserver(function(){menuSync();}).observe($('#g-cam'),{childList:true});
+new MutationObserver(function(){menuSync();}).observe($('#g-mic'),{childList:true});
+$('#g-mtwist').onchange=function(){
+ if(O&&O.role==='host'){O.tw=this.checked;pushLobby();saveHost();}else $('#g-twists').checked=this.checked;
+};
+$('#g-copybtn').onclick=function(){
+ if(!O)return;var b=this,url=inviteUrl(O.keys);
+ copyText(url,function(ok){if(ok){b.textContent='Link copied';return;}closeMenu(false);shareFallback(url);});
+};
+$('#g-cardkey').onclick=function(){openHelp(true);};
+addEventListener('keydown',function(e){
+ if(menuOpen()){
+  if(e.key==='Escape'){e.preventDefault();closeMenu(true);return;}
+  if(e.key!=='Tab')return;
+  var f=[].filter.call($('#g-menu').querySelectorAll('button,a,select,input'),function(x){return x.getClientRects().length&&!x.disabled;}),i=f.indexOf(document.activeElement);
+  e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus();
+ }else if(e.key==='Escape')[].forEach.call(document.querySelectorAll('#g-help,#g-logbox,#g-installbox'),function(x){x.hidden=true;});
+});
+
 /* ---------- wiring ---------- */
 var chosenSeat=0;
 NAMES.forEach(function(n,i){var b=btn(i===0?'g-who on':'g-who','',function(){chosenSeat=i;[].forEach.call(document.querySelectorAll('.g-who'),function(x){x.classList.toggle('on',x===b);});});var f=el('div','g-face');f.appendChild(avatar(i,'happy'));b.appendChild(f);b.appendChild(el('span',null,n));$('#g-pick').appendChild(b);});
@@ -1562,7 +1677,7 @@ $('#g-end').onclick=function(){giveMove({type:'end'});};
 $('#g-undo').onclick=function(){giveMove({type:'undo'});};
 $('#g-react').onclick=openReact;
 $('#g-cam').onclick=camToggle;
-$('#g-how').onclick=$('#g-how2').onclick=function(){$('#g-help').hidden=false;};
+$('#g-how').onclick=$('#g-how2').onclick=function(){openHelp();};
 $('#g-logbtn').onclick=function(){$('#g-logbox').hidden=false;renderLog();};
 [].forEach.call(document.querySelectorAll('[data-close]'),function(b){b.onclick=function(){b.closest('.g-over').hidden=true;};});
 /* ---------- online family game (included inside ui.js) ----------
@@ -1744,7 +1859,7 @@ function netNotice(){
  netmsg(FACES[off.face]+' is disconnected. The game waits for them.',[['Let the computer play for '+FACES[off.face],function(){takeOver(off.face);}],['Send the invite again',function(){shareFallback(inviteUrl(O.keys));}]]);
 }
 function takeOver(face){
- O.ai[face]=true;
+ O.ai[face]=true;voidTrophies();
  var a=O.ask;if(a&&a.face===face){O.ask=null;a.resolve(a.fallback());}
  netNotice();saveHost();
 }
@@ -1806,7 +1921,7 @@ function hostNewGame(){
  stopGame();O.ask=null;O.ai={};bots.forEach(function(f){O.ai[f]=true;});
  O.members=O.members.filter(function(m){return m.on;});O.game=true;table(order,order.indexOf(O.face));
  G=E.create({names:NAMES,propNames:D.propNames,twists:O.tw,first:Math.floor(Math.random()*order.length)});G.tid=N.rand(8);
- layout();render();sfx('deal');log('New family game.');
+ if(bots.length)G.bots=1;layout();render();sfx('deal');log('New family game.');
  pushLobby();O.members.forEach(function(m){var s=seatOf(m.face);if(m.conn)tap(G,s,{t:'start',order:order,you:s,fresh:1,v:view(G,s)},m.conn);});
  run(G,'run');
 }
@@ -2183,7 +2298,7 @@ function openInvite(){
 /* ----- home, lock and lobby screens ----- */
 function wrongTry(){try{var a=JSON.parse(sessionStorage.getItem('pd-tries')||'[]').filter(function(t){return Date.now()-t<60000;});a.push(Date.now());sessionStorage.setItem('pd-tries',JSON.stringify(a));}catch(e){}}
 function tooMany(){try{return JSON.parse(sessionStorage.getItem('pd-tries')||'[]').filter(function(t){return Date.now()-t<60000;}).length>=5;}catch(e){return false;}}
-function onBox(screen){var o=$('#g-online');o.hidden=false;$('#g-start').hidden=true;var b=$('#g-onbox');b.textContent='';b.dataset.screen=screen;return b;}
+function onBox(screen){closeMenu(false);var o=$('#g-online');o.hidden=false;$('#g-start').hidden=true;var b=$('#g-onbox');b.textContent='';b.dataset.screen=screen;return b;}
 function peerReady(){return N.load().then(function(){return true;},function(){formError('Could not load the connection library. Check the internet connection and try again.');return false;});}
 function showFamily(){
  var b=onBox('lock'),saved=load(STORE_JOIN),hosted=load(STORE_HOST),face=(prefs()||saved||hosted||{}).face||0;
@@ -2252,30 +2367,35 @@ function showLobby(){
 /* ----- family trophy case -----
    One record per family game: [game id, winner (-1 none), sets stolen by each of the four].
    The host writes them and sends them out; every device keeps a merged copy, so nothing is counted twice. */
-var STORE_CUPS='pd-trophies',CUPS_MAX=500;
+var STORE_CUPS='pd-trophies',CUPS_MAX=500,VOID=-2;
 function cleanCups(a){
- return Array.isArray(a)?a.slice(-CUPS_MAX).filter(function(r){return Array.isArray(r)&&r.length===6&&typeof r[0]==='string'&&HEX.test(r[0])&&int(r[1],-1,3)&&r.slice(2).every(function(n){return int(n,0,99);});}).map(function(r){return r.slice();}):[];
+ return Array.isArray(a)?a.slice(-CUPS_MAX).filter(function(r){return Array.isArray(r)&&r.length===6&&typeof r[0]==='string'&&HEX.test(r[0])&&int(r[1],VOID,3)&&r.slice(2).every(function(n){return int(n,0,99);});}).map(function(r){return r.slice();}):[];
 }
 function trophies(){try{return cleanCups(JSON.parse(localStorage.getItem(STORE_CUPS)));}catch(e){return [];}}
 function mergeTrophies(list){
  var all=trophies(),by={};all.forEach(function(r){by[r[0]]=r;});
- cleanCups(list).forEach(function(r){var old=by[r[0]];if(!old){all.push(r);by[r[0]]=r;return;}if(r[1]>=0)old[1]=r[1];for(var i=2;i<6;i++)old[i]=Math.max(old[i],r[i]);});
+ cleanCups(list).forEach(function(r){var old=by[r[0]];if(!old){all.push(r);by[r[0]]=r;return;}if(old[1]===VOID)return;if(r[1]===VOID){old.splice(1,5,VOID,0,0,0,0);return;}if(r[1]>=0)old[1]=r[1];for(var i=2;i<6;i++)old[i]=Math.max(old[i],r[i]);});
  try{localStorage.setItem(STORE_CUPS,JSON.stringify(all.slice(-CUPS_MAX)));}catch(e){}
 }
 /* in pieces: a data message has a size limit */
 function sendTrophies(conn,list){for(var i=0;i<list.length;i+=100)send(conn,{t:'trophy',r:list.slice(i,i+100)});}
-/* only people are credited, never computer players; a takeover is the only way to steal a whole set */
+/* a game counts only when every seat is a real person from start to finish; a takeover is the only way to steal a whole set */
 function recordTrophy(g,type,d){
  if(type!=='win'&&!(type==='stolen'&&d.color))return;
- var face=O.order[d.p];if(!g.tid||face===undefined||O.ai[face])return;
+ var face=O.order[d.p];if(!g.tid||face===undefined||g.bots||Object.keys(O.ai).length)return;
  if(!g.loot)g.loot=[0,0,0,0];if(type==='stolen')g.loot[face]++;
  var rec=[g.tid,type==='win'?face:-1].concat(g.loot);
  mergeTrophies([rec]);O.members.forEach(function(m){sendTrophies(m.conn,[rec]);});
 }
+/* a computer took a seat mid-game: withdraw what this game already recorded, on every device */
+function voidTrophies(){
+ if(!G||G.winner!==null)return;G.bots=1;if(!G.tid||!G.loot)return;
+ var rec=[G.tid,VOID,0,0,0,0];mergeTrophies([rec]);O.members.forEach(function(m){sendTrophies(m.conn,[rec]);});
+}
 function showTrophies(){
  /* never cover a question the game is waiting on */
  if(!$('#g-modal').hidden&&pending)return;
- var list=trophies(),wins=[0,0,0,0],loot=[0,0,0,0];
+ var list=trophies().filter(function(r){return r[1]!==VOID;}),wins=[0,0,0,0],loot=[0,0,0,0];
  list.forEach(function(r){if(r[1]>=0)wins[r[1]]++;for(var i=0;i<4;i++)loot[i]+=r[i+2];});
  var body=el('div'),row=el('div','g-cups'),mw=Math.max.apply(null,wins),ml=Math.max.apply(null,loot);
  FACES.forEach(function(n,i){
@@ -2283,7 +2403,7 @@ function showTrophies(){
   c.appendChild(el('span','g-cupwin'+(mw&&wins[i]===mw?' top':''),'\uD83C\uDFC6 '+wins[i]+(wins[i]===1?' win':' wins')));
   c.appendChild(el('span','g-cuploot'+(ml&&loot[i]===ml?' top':''),'\uD83D\uDE08 '+loot[i]+(loot[i]===1?' set':' sets')+' stolen'));row.appendChild(c);});
  body.appendChild(row);
- body.appendChild(el('p','g-note',(list.length?'':'No family games recorded yet. ')+'Counts online family games. Practice games and computer players are not counted.'));
+ body.appendChild(el('p','g-note',(list.length?'':'No family games recorded yet. ')+'Counts online family games where every player is a real person. Games with computer players don\u2019t count, and neither do practice or watched games.'));
  modal('Family trophy case',body,[btn('go','Close',closeModal)]);
 }
 
@@ -2310,6 +2430,59 @@ window.PDOnline={trophies:trophies,state:function(){return O?{role:O.role,face:O
 setTimeout(function(){if(openInvite())return;try{var lr=sessionStorage.getItem(LIVE);if(lr)resume(lr);}catch(e){}},50);
 
 window.PDPlay={refresh:function(){render();landAll();},game:function(){return G;},logs:function(){return logs;},waiting:function(){return !!moveResolve;},setSpeed:function(s){speed=s;SPEEDS.zero=0;},start:start,audit:function(){return {bad:bad.slice(0,5),badCount:bad.length,checks:checks};},camera:function(){return !!stream;}};
+})();
+</script>
+<script>/* "Create Home Screen App". No page may add itself on iPhone or iPad, so this shows the steps;
+   where the browser offers a real install prompt, that is used instead. */
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s);},deferred=null;
+var u=navigator.userAgent,ipad=/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1),iphone=/iPhone|iPod/.test(u),ios=ipad||iphone;
+var inApp=/FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\/|Snapchat|Twitter|TikTok|musical_ly|LinkedInApp|MicroMessenger|GSA\//.test(u)||(ios&&!/Safari\//.test(u));
+var otherIos=ios&&/CriOS|FxiOS|EdgiOS|OPT\/|DuckDuckGo/.test(u);
+function standalone(){return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;}
+function mark(){document.body.classList.toggle('g-standalone',standalone());}
+function installed(){deferred=null;document.body.classList.add('g-standalone');$('#g-installbox').hidden=true;}
+
+/* our own drawings */
+var G='#1f4d37',Y='#f2b632',P='#fffdf3';
+function svg(label,body){return '<svg viewBox="0 0 200 130" role="img" aria-label="'+label+'">'+body+'</svg>';}
+function rect(x,y,w,h,r,fill,stroke,sw){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'"'+(stroke?' stroke="'+stroke+'" stroke-width="'+(sw||2)+'"':'')+'/>';}
+function text(x,y,t,size,fill,anchor){return '<text x="'+x+'" y="'+y+'" font-family="Arial,sans-serif" font-weight="700" font-size="'+(size||11)+'" fill="'+(fill||'#1d241f')+'" text-anchor="'+(anchor||'start')+'">'+t+'</text>';}
+function ring(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="15" fill="none" stroke="#a8322d" stroke-width="3.5"/>';}
+/* a square with an arrow leaving the top: the share symbol */
+function share(x,y){return '<path d="M'+(x-3)+' '+(y-3)+'h-4v12h14v-12h-4M'+x+' '+(y+3)+'v-13M'+(x-4)+' '+(y-6)+'l4-4 4 4" fill="none" stroke="#1b6fd1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';}
+function picShare(){
+ if(ipad)return svg('iPad: the Share button is at the top right',rect(8,8,184,114,12,'#333')+rect(14,14,172,102,6,P)+rect(14,14,172,22,6,'#e4e1d8')+rect(52,19,80,12,6,'#fff')+share(158,26)+ring(158,25)+rect(30,50,140,52,8,'#3d7a50')+text(100,80,'the game',11,'#fff','middle')+'<path d="M128 62L150 42" stroke="#a8322d" stroke-width="3"/>');
+ return svg('iPhone: the Share button is at the bottom of the screen',rect(62,2,76,126,13,'#333')+rect(67,7,66,116,9,P)+rect(72,16,56,70,5,'#3d7a50')+rect(67,100,66,23,0,'#e4e1d8')+share(100,112)+ring(100,111)+'<path d="M40 70Q48 100 80 108" fill="none" stroke="#a8322d" stroke-width="3"/>');
+}
+function row(y,label,on){return rect(26,y,148,24,6,on?Y:'#fff','#c9c2a8',1)+text(36,y+16,label,11);}
+function plus(x,y){return rect(x,y,14,14,3,'none','#1d241f',1.5)+'<path d="M'+(x+7)+' '+(y+3)+'v8M'+(x+3)+' '+(y+7)+'h8" stroke="#1d241f" stroke-width="1.5"/>';}
+function steps(list){return '<ol class="g-steps">'+list.map(function(s,i){return '<li>'+s[0]+'<b class="n">'+(i+1)+'</b>'+s[1]+'</li>';}).join('')+'</ol>';}
+function guide(){
+ var note='<p class="g-note">It opens full screen, without the browser bars, under the name <b>Perronepoly Deal</b> (your device may shorten it under the icon).</p>';
+ if(inApp||otherIos)return '<p class="g-what">Open this page in <b>Safari</b> first, then tap this button again.</p><p class="g-note">'+(inApp?'You are inside another app\u2019s browser. Use its menu and choose \u201cOpen in Safari\u201d (or \u201cOpen in browser\u201d), or copy the address below and paste it into Safari.':'Copy the address below and paste it into Safari.')+'</p><input class="g-link" readonly aria-label="Address of this game" value="'+(location.origin+location.pathname).replace(/"/g,'%22')+'">';
+ if(!ios)return '<p class="g-what">Open your browser\u2019s menu and choose <b>Install app</b> or <b>Add to Home screen</b>.</p>'+note+'<p class="g-note">On an iPad or iPhone, open this page in Safari and tap this button there.</p>';
+ var picList=svg('In the list that opens, choose Add to Home Screen',rect(18,6,164,122,12,'#e4e1d8')+row(16,'Copy')+row(46,'Add Bookmark')+row(76,'Add to Home Screen',true)+plus(152,81)+text(100,120,'scroll down if you do not see it',9,'#555','middle'));
+ var picSwitch=svg('Leave Open as Web App switched on, if it is shown',rect(18,22,164,86,12,'#e4e1d8')+rect(26,48,148,34,8,'#fff','#c9c2a8',1)+text(36,69,'Open as Web App',11)+rect(134,55,34,20,10,'#35a853')+'<circle cx="158" cy="65" r="8" fill="#fff"/>'+ring(151,65));
+ var picAdd=svg('Tap Add at the top right',rect(18,10,164,110,12,'#e4e1d8')+text(28,32,'Cancel',11,'#1b6fd1')+text(160,32,'Add',13,'#1b6fd1','middle')+ring(160,28)+rect(28,48,44,44,11,G)+rect(39,56,22,29,4,P,Y)+text(50,76,'PD',10,G,'middle')+text(80,68,'Perronepoly Deal',11)+text(80,84,'the game\u2019s own icon',9,'#555'));
+ return note+steps([
+  [picShare(),ipad?'Tap <b>Share</b> (the square with an arrow) at the <b>top right</b> of Safari.':'Tap <b>Share</b> (the square with an arrow) at the <b>bottom</b> of Safari. If you only see <b>\u2022\u2022\u2022</b>, tap that first.'],
+  [picList,'Choose <b>Add to Home Screen</b>.'],
+  [picSwitch,'Keep <b>Open as Web App</b> switched on, if you see it.'],
+  [picAdd,'Tap <b>Add</b>. Then open the game from the new icon.']])+
+  '<p class="g-note">The app keeps its own memory, separate from Safari: the first time, enter the family passcode or room code there again.</p>';
+}
+function open(){
+ if(deferred){var d=deferred;deferred=null;d.prompt();if(d.userChoice)d.userChoice.then(function(c){if(c.outcome==='accepted')installed();});return;}
+ var box=$('#g-installbox');$('#g-instbody').innerHTML=guide();box.hidden=false;box.firstElementChild.scrollTop=0;
+ var i=box.querySelector('.g-link');if(i)i.onclick=function(){i.select();};
+}
+$('#g-install').onclick=open;$('#g-install2').onclick=open;
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;});
+addEventListener('appinstalled',installed);
+var mq=matchMedia('(display-mode: standalone)');if(mq.addEventListener)mq.addEventListener('change',mark);
+mark();
 })();
 </script>
 </body></html>
