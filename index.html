@@ -452,17 +452,42 @@ body.g-online #g-new,body.g-online #g-watch2,body.g-online:not(.g-hosting) .g-ms
  #g-center{min-height:80px;margin-top:8px}#g-mid button{min-height:36px}#g-status{font-size:12px}
  .g-fan{height:38px}.g-fan .g-back{width:23px;height:32px}
 }
-@media (min-width:700px) and (min-height:900px) and (orientation:portrait){
- #g-app{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr)}
- #g-opps .g-tile{height:clamp(150px,17vh,240px)}
- #g-app #g-opps [data-pos=top]{display:flex;flex-direction:column;align-items:center}#g-app #g-opps [data-pos=top]>:not(.g-holder){grid-column:auto}
- #g-opps [data-pos=top] .g-tile{height:clamp(130px,14vh,200px)}#g-app #g-opps [data-pos=top] .g-sets{max-height:12vh;overflow-y:auto;flex:0 1 auto;min-height:0}
- #g-app #g-center{flex-wrap:wrap;align-content:center}#g-app #g-center #g-mid{order:3;flex:1 0 100%}
- #g-app #g-mine .g-seat{grid-template-columns:260px minmax(0,1fr);grid-template-rows:auto auto;grid-template-areas:"prop prop" "who bank"}
- #g-app #g-mine .g-holder{width:260px}#g-app #g-mine .g-tile{width:260px;height:180px;max-width:260px}
- #g-mine .g-propbox .g-sets{min-height:150px;max-height:max(150px,18vh)}
- #g-app #g-mine .g-stack{--bw:120px;height:86px}
- #g-app #g-hand .g-thumb{--s:.76!important}
+/* iPad held upright: one fixed stack, top to bottom. The others share one row that takes whatever height is left (and scrolls
+   inside itself); the Play area, your boxes and your hand each get their own full-width row, so nothing lies on anything else. */
+@media (min-width:700px) and (min-height:600px) and (orientation:portrait){
+ #g-app{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto auto minmax(0,1fr) auto auto auto;grid-template-areas:"bar bar bar bar bar bar" "net net net net net net" "left left top top right right" "center center center center center center" "mine mine mine mine mine mine" "hand hand hand hand hand hand"}
+ #g-app[data-n="3"] #g-opps [data-pos=left]{grid-column:1/4}#g-app[data-n="3"] #g-opps [data-pos=right]{grid-column:4/7}
+ /* each of the others: tile, card backs, bank, then property */
+ #g-app #g-opps .g-seat{gap:3px;padding:4px;--cw:52px;--sh:17px;--fh:42px}
+ #g-app #g-opps [data-pos=top]{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;max-height:none}
+ #g-app #g-opps .g-seat .g-fan{margin-top:-28px;height:38px}#g-app #g-opps .g-fan .g-back{width:23px;height:33px;margin-left:-11px}
+ #g-app #g-opps .g-seat .g-tile{max-width:260px;height:clamp(84px,11vh,180px)}
+ #g-app #g-opps .g-seat .g-bankbox{order:1;flex:none}#g-app #g-opps .g-seat .g-meta{order:2;flex:none}#g-app #g-opps .g-seat .g-sets{order:3;flex:none;max-height:none;overflow:visible}
+ #g-app #g-opps .g-stack{--bw:48px;height:31px}#g-app #g-opps .g-total{font-size:17px}
+ /* the Play area: one band between them and you */
+ #g-app #g-center{grid-area:center;grid-column:1/7;grid-row:4;width:min(900px,calc(100% - 12px));justify-self:center;align-self:center;flex-wrap:nowrap;min-height:0;margin:10px 0 4px}
+ #g-app .g-pile{width:58px;height:80px}#g-app #g-disc .g-thumb{--s:.27!important}
+ #g-app[data-n] #g-center{grid-column:1/7;grid-row:4;width:min(900px,calc(100% - 12px))}
+ /* one opponent has the whole width: tile on the left, their things beside it */
+ #g-app[data-n="2"] #g-opps [data-pos=top]{grid-column:1/7;display:grid;width:min(760px,calc(100% - 12px))}
+ #g-app[data-n="2"] #g-opps [data-pos=top]>:not(.g-holder){grid-column:2}
+ /* your boxes: property across the top, you and your bank under it */
+ #g-app #g-mine .g-seat{grid-template-columns:150px minmax(0,1fr);grid-template-rows:auto auto;grid-template-areas:"prop prop" "who bank";gap:4px;--cw:70px;--sh:19px;--fh:60px}
+ #g-app #g-mine .g-holder{width:150px}#g-app #g-mine .g-tile{width:150px;height:clamp(88px,9.5vh,140px);max-width:150px}
+ #g-app #g-mine .g-propbox .g-sets{min-height:0;max-height:none;height:clamp(138px,15vh,190px)}
+ #g-app #g-mine .g-stack{--bw:80px;height:54px}#g-app #g-mine .g-total{font-size:32px}
+ #g-app #g-hand .g-thumb{--s:.6!important}
+}
+/* the tall iPads have room for bigger tiles and cards */
+@media (min-width:700px) and (min-height:1080px) and (orientation:portrait){
+ #g-app #g-opps .g-seat{--cw:62px;--sh:19px;--fh:52px}
+ #g-app #g-opps .g-seat .g-tile{height:clamp(120px,13.5vh,200px)}
+ #g-app .g-pile{width:68px;height:96px}#g-app #g-disc .g-thumb{--s:.32!important}
+ #g-app #g-mine .g-seat{grid-template-columns:200px minmax(0,1fr);--cw:74px;--sh:21px;--fh:74px}
+ #g-app #g-mine .g-holder{width:200px}#g-app #g-mine .g-tile{width:200px;max-width:200px}
+ #g-app #g-mine .g-propbox .g-sets{height:clamp(166px,15vh,200px)}
+ #g-app #g-mine .g-stack{--bw:104px;height:72px}#g-app #g-mine .g-total{font-size:40px}
+ #g-app #g-hand .g-thumb{--s:.7!important}
 }
 
 /* arranging your hand: the cards part and a marked gap shows where the held one will land */
